@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIDI Auditor — Free macOS MIDI Reverse-Engineering, LED Lab &amp; Virtual Translator</title>
+  <meta name="description" content="Native macOS hardware MIDI inspector, SysEx dynamic byte differ, 128-cell LED feedback probe, auto-mapper, and virtual MIDI translator built in Swift 6 &amp; CoreMIDI.">
+  <meta name="author" content="Tyler (@appsscriptdev)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14171c">
+
+  <link rel="canonical" href="https://appsscriptdev.github.io/midi-auditor/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tyler (@appsscriptdev)">
+  <meta property="og:title" content="MIDI Auditor — Free macOS MIDI Reverse-Engineering, LED Lab &amp; Virtual Translator">
+  <meta property="og:description" content="Raw bit-level MIDI wire X-Ray, SysEx dynamic byte differ, 128-cell LED probe, auto-mapper, and &lt; 0.1 ms virtual MIDI port built with Swift 6, CoreMIDI, and IOKit.">
+  <meta property="og:url" content="https://appsscriptdev.github.io/midi-auditor/">
+  <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/midi-auditor-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MIDI Auditor v1.0.0 — macOS Hardware MIDI Reverse-Engineering and Virtual Translator">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MIDI Auditor — Free macOS MIDI Reverse-Engineering &amp; Virtual Translator">
+  <meta name="twitter:description" content="Inspect raw MIDI/SysEx bits, probe RGB pad LEDs, audit hardware health, and translate hidden controls over virtual MIDI ports — free and MIT open source.">
+  <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/midi-auditor-og.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/midi-auditor/#software",
+        "name": "MIDI Auditor",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "MIDI Hardware Inspector and Virtual Translator",
+        "operatingSystem": "macOS 14+",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://appsscriptdev.github.io/midi-auditor/",
+        "downloadUrl": "https://github.com/appsscriptdev/midi-auditor/releases/download/v1.0.0/Midi-Auditor-macOS-v1.0.0.zip",
+        "codeRepository": "https://github.com/appsscriptdev/midi-auditor",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/midi-auditor-og.png",
+        "featureList": [
+          "Down-to-the-bit Raw Wire Monitor with UMP words and microsecond timing",
+          "Automatic SysEx dynamic byte differ and 14-bit CC/NRPN/BPM decoder",
+          "Touch-to-Discover Control Map, Health Doctor, and .md/.csv/.json export",
+          "128-cell Velocity Color Palette, Channel Mode Bar, and Automated LED Sweeper",
+          "System-wide MIDI Auditor Virtual Out and Virtual In ports (< 0.1 ms thread)",
+          "Smart MIDI Learn, Capability Realizer, and Rapid Hands-Free Auto-Map",
+          "Multi-port CoreMIDI listener, IOKit USB scanner, and Simulated Lab Deck"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Tyler",
+          "alternateName": "appsscriptdev",
+          "url": "https://appsscriptdev.github.io/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://appsscriptdev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MIDI Auditor",
+            "item": "https://appsscriptdev.github.io/midi-auditor/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is MIDI Auditor free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. MIDI Auditor is completely free ($0) and MIT-licensed open source software. You can install it via Homebrew or download the pre-built macOS bundle directly from GitHub Releases."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install MIDI Auditor on macOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install in one command with brew install --cask appsscriptdev/tap/midi-auditor, or download Midi-Auditor-macOS-v1.0.0.zip from GitHub Releases and drag Midi Auditor.app into /Applications."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can MIDI Auditor remap proprietary SysEx buttons or secondary DAW ports into Ableton, Logic, or Rekordbox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. MIDI Auditor publishes system-wide CoreMIDI ports (MIDI Auditor Virtual Out and Virtual In) and includes Smart MIDI Learn to translate proprietary SysEx frames, Program Selector wheels, 14-bit NRPNs, and relative encoders into standard MIDI in under 0.1 ms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the LED & Velocity Color Probe work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the 128-cell velocity palette or Note/CC matrix to discover RGB pad color tables and LED addresses, test Channel 1-16 solid/pulse/blink modes, run the automated sweeper, or transmit raw SysEx lighting frames with optional Roland checksum calculation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does macOS Gatekeeper prompt on first launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MIDI Auditor is ad-hoc signed rather than notarized with a paid Apple Developer ID. Right-click Midi Auditor.app and choose Open, or clear the quarantine attribute in Terminal with xattr -cr \"/Applications/Midi Auditor.app\"."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" id="nav-brand-home">
+        <img class="brand-mark" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Tyler</span>
+        <span class="brand-handle">@appsscriptdev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../" id="nav-home">Home</a>
+        <a class="nav-link" href="../plugitlive/" id="nav-plugitlive">PlugitLive</a>
+        <a class="nav-link" href="./" aria-current="page" id="nav-midi-auditor">MIDI Auditor</a>
+        <a class="nav-link" href="#install" id="nav-install">Download</a>
+        <a class="nav-link" href="#shortcuts" id="nav-shortcuts">Shortcuts</a>
+        <a class="nav-link" href="#faq" id="nav-faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost btn-desktop-only" href="https://github.com/appsscriptdev/midi-auditor" target="_blank" rel="noopener noreferrer" id="nav-github-link">
+          GitHub Repo
+        </a>
+        <button type="button" class="btn btn-sm btn-cashapp" data-open-donate-modal id="nav-donate-btn">
+          Donate $tylerneedsdollars
+        </button>
+        <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link" href="../">Home (@appsscriptdev)</a>
+        <a class="nav-link" href="../plugitlive/">PlugitLive</a>
+        <a class="nav-link" href="#modules">5 Core Toolkit Modules</a>
+        <a class="nav-link" href="#install">Homebrew &amp; Download Setup</a>
+        <a class="nav-link" href="#shortcuts">Keyboard Shortcuts</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">MIDI Auditor v1.0.0</span>
+        </nav>
+
+        <p class="hero-kicker">Swift 6 • CoreMIDI • IOKit • SwiftUI (macOS 14+)</p>
+        <h1 class="hero-title">MIDI Auditor: Reverse-engineer any controller down to the bit.</h1>
+        <p class="hero-subtitle">
+          A native macOS hardware MIDI reverse-engineering studio, 128-cell LED feedback lab, automatic control mapper, and &lt; 0.1 ms virtual MIDI translator. Uncover hidden SysEx buttons, secondary DAW ports, 14-bit NRPNs, and relative encoders—then remap them cleanly into any DAW.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/appsscriptdev/midi-auditor/releases/download/v1.0.0/Midi-Auditor-macOS-v1.0.0.zip" target="_blank" rel="noopener noreferrer" id="midi-auditor-download-btn">
+            Download Midi-Auditor-macOS-v1.0.0.zip
+          </a>
+          <button type="button" class="btn" data-copy-text="brew install --cask appsscriptdev/tap/midi-auditor" data-copy-label="Copied Homebrew command" id="midi-auditor-brew-hero-btn">
+            Copy Homebrew Command
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/appsscriptdev/midi-auditor" target="_blank" rel="noopener noreferrer" id="midi-auditor-source-btn">
+            View Source on GitHub
+          </a>
+        </div>
+
+        <div class="spec-strip">
+          <div class="spec-cell">
+            <span class="spec-label">Current Release</span>
+            <span class="spec-value is-accent">v1.0.0 (MIT License)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Native Stack</span>
+            <span class="spec-value">Swift 6 • CoreMIDI • IOKit</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Virtual Bridge</span>
+            <span class="spec-value">&lt; 0.1 ms Real-Time Out/In</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Target &amp; Price</span>
+            <span class="spec-value is-green">macOS 14+ • $0 Free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Core Toolkit Modules -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">5 Studio Modules</p>
+            <h2 class="section-title">Inspect, Probe, Audit &amp; Translate Hardware MIDI</h2>
+            <p class="section-desc">
+              Every tool needed to decode undocumented MIDI hardware protocols and turn stubborn controllers into standard, DAW-ready instruments.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>1. Raw Wire Monitor (<kbd>⌘1</kbd>)</h3>
+              <span class="arch-num">01</span>
+            </div>
+            <p>
+              Inspects every packet down to raw hex bytes, 8-bit binary nibbles, ASCII, 32/64-bit CoreMIDI UMP words, and microsecond <code>Δt</code> timing. Includes an automatic <strong>SysEx Dynamic Byte Differ</strong>, composite <strong>14-bit CC / NRPN / RPN / 24-PPQN BPM</strong> decoder, Live Signal Oscilloscope, and right-click <strong>Echo Bytes Back to Hardware</strong>.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>2. Control Map &amp; Hardware Audit (<kbd>⌘2</kbd>)</h3>
+              <span class="arch-num">02</span>
+            </div>
+            <p>
+              Move every knob, fader, pad, and hidden shift button to build a live hardware blueprint. Automatically classifies relative encoders (<code>2's Complement</code>, <code>Offset 64</code>, <code>Sign-Magnitude</code>), flags contact bounce (&lt; 8 ms), pot jitter, and worn faders with 1-click Virtual Calibration, and exports <code>.md</code>, <code>.csv</code>, or <code>.json</code> profiles.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>3. LED &amp; Output Feedback Probe (<kbd>⌘3</kbd>)</h3>
+              <span class="arch-num">03</span>
+            </div>
+            <p>
+              Features a <strong>128-cell Velocity Color Palette</strong> &amp; Note/CC matrix for uncovering hidden RGB pad colors, a <code>Ch 1–16</code> mode bar (Solid / Pulse / Blink), an Automated Hardware Sweeper, a Raw Hex/SysEx lighting console with 7-bit Roland checksum math, and an <strong>All LEDs Off (<kbd>⌘.</kbd>)</strong> panic reset.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>4. Virtual MIDI &amp; Smart Translator (<kbd>⌘4</kbd> / <kbd>⌘L</kbd>)</h3>
+              <span class="arch-num">04</span>
+            </div>
+            <p>
+              Publishes system-wide <strong>MIDI Auditor Virtual Out</strong> and <strong>Virtual In</strong> ports visible in Ableton Live, Logic Pro, MainStage, Bitwig, Rekordbox, Traktor, TouchDesigner, and QLab. Click <strong>Smart MIDI Learn</strong> on any quirky SysEx button, NRPN, or program wheel for ranked 1-click remapping or Rapid Hands-Free Auto-Map.
+            </p>
+          </article>
+
+          <article class="arch-card arch-card-wide">
+            <div class="arch-card-head">
+              <h3>5. Hardware &amp; USB Bus X-Ray (<kbd>⌘5</kbd>) + Simulated Lab Deck (<kbd>⇧⌘L</kbd>)</h3>
+              <span class="arch-num">05</span>
+            </div>
+            <p>
+              Listens across all CoreMIDI ports simultaneously (catching secondary <code>DAW</code>, <code>InControl</code>, and <code>MCU/HUI</code> ports), reads physical USB <code>VID:PID</code>, bus speed, power draw (<code>mA</code>), and HID descriptors via IOKit, sends one-click <strong>Universal Device Identity Inquiries (<code>F0 7E 7F 06 01 F7</code>)</strong> across 40+ brands, and ships with a built-in Simulated Quirky Hardware Deck so you can test every feature without physical gear plugged in.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download, Homebrew & Build From Source -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Installation</p>
+            <h2 class="section-title">Install via Homebrew, Release ZIP, or Source</h2>
+          </div>
+        </div>
+
+        <div class="two-col-split">
+          <article class="card">
+            <h3 class="card-title" style="font-size: 1.2rem;">1. Homebrew Cask &amp; Pre-Built Bundle</h3>
+            <p class="card-lead">
+              Install directly via the <code>appsscriptdev/tap</code> Homebrew tap, or download <code>Midi-Auditor-macOS-v1.0.0.zip</code> and drag <strong>Midi Auditor.app</strong> into <code>/Applications</code>:
+            </p>
+            <div class="code-block-wrap">
+              <div class="code-block-bar">
+                <span>Homebrew Install</span>
+                <button type="button" class="rack-btn" data-copy-text="brew install --cask appsscriptdev/tap/midi-auditor" data-copy-label="Copied Homebrew command" id="copy-brew-btn">Copy</button>
+              </div>
+              <pre class="code-pre"><code>brew install --cask appsscriptdev/tap/midi-auditor</code></pre>
+            </div>
+            <div class="code-block-wrap">
+              <div class="code-block-bar">
+                <span>Clear Gatekeeper Quarantine (First Launch)</span>
+                <button type="button" class="rack-btn" data-copy-text='xattr -cr "/Applications/Midi Auditor.app"' data-copy-label="Copied command" id="copy-midi-xattr-btn">Copy</button>
+              </div>
+              <pre class="code-pre"><code>xattr -cr "/Applications/Midi Auditor.app"</code></pre>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title" style="font-size: 1.2rem;">2. Build from Source (Swift 6 / Xcode 16+)</h3>
+            <p class="card-lead">
+              Requires macOS 14.0+ and Swift 6.0+. Bundle the app or run the Core Engine unit test suite:
+            </p>
+            <div class="code-block-wrap">
+              <div class="code-block-bar">
+                <span>Clone, Bundle &amp; Test</span>
+                <button type="button" class="rack-btn" data-copy-text='git clone https://github.com/appsscriptdev/midi-auditor.git && cd midi-auditor && ./Scripts/bundle_app.sh && open "Midi Auditor.app"' data-copy-label="Copied build script" id="copy-midi-build-btn">Copy</button>
+              </div>
+              <pre class="code-pre"><code>git clone https://github.com/appsscriptdev/midi-auditor.git
+cd midi-auditor
+./Scripts/bundle_app.sh
+open "Midi Auditor.app"
+
+# Run Core Engine tests:
+swift test</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcuts -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Quick Reference</p>
+            <h2 class="section-title">Keyboard Shortcuts</h2>
+          </div>
+        </div>
+
+        <div class="shortcut-table-wrap">
+          <table class="shortcut-table">
+            <thead>
+              <tr>
+                <th scope="col">Shortcut</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>⌘1</kbd> – <kbd>⌘5</kbd></td><td>Switch between the 5 Studio Modules</td></tr>
+              <tr><td><kbd>⌘L</kbd></td><td>Toggle Smart MIDI Learn + Capability Realizer</td></tr>
+              <tr><td><kbd>⇧⌘L</kbd></td><td>Show / Hide Simulated Quirky Hardware Deck</td></tr>
+              <tr><td><kbd>⇧⌘I</kbd></td><td>Send Universal SysEx Device Identity Ping</td></tr>
+              <tr><td><kbd>⌘.</kbd></td><td>All LEDs Off / Panic reset (0–127)</td></tr>
+              <tr><td><kbd>⌘K</kbd></td><td>Clear live packet stream</td></tr>
+              <tr><td><kbd>⌘S</kbd> / <kbd>⌘O</kbd></td><td>Save / Load JSON Controller Profile &amp; Rules</td></tr>
+              <tr><td><kbd>⌘E</kbd> / <kbd>⇧⌘E</kbd></td><td>Export Markdown Hardware Audit (.md) / CSV (.csv)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Frequently Asked Questions</p>
+            <h2 class="section-title">MIDI Auditor Questions &amp; Compatibility</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is MIDI Auditor free and open source?</summary>
+            <div class="faq-answer">
+              Yes. MIDI Auditor is completely free ($0) and MIT-licensed open source software. You can install it via Homebrew or download the pre-built macOS bundle directly from GitHub Releases.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I install MIDI Auditor on macOS?</summary>
+            <div class="faq-answer">
+              Run <code>brew install --cask appsscriptdev/tap/midi-auditor</code> in Terminal, or download <code>Midi-Auditor-macOS-v1.0.0.zip</code> from GitHub Releases and drag <strong>Midi Auditor.app</strong> into <code>/Applications</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can it remap proprietary SysEx buttons or secondary DAW ports into Ableton, Logic, or Rekordbox?</summary>
+            <div class="faq-answer">
+              Yes. MIDI Auditor publishes native system-wide CoreMIDI ports (<code>MIDI Auditor Virtual Out</code> and <code>Virtual In</code>) and uses Smart MIDI Learn to translate proprietary SysEx buttons, Program Selector wheels, 14-bit NRPNs, and relative encoders into standard MIDI in under 0.1 ms.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the LED &amp; Velocity Color Probe work?</summary>
+            <div class="faq-answer">
+              Use the 128-cell velocity palette or Note/CC matrix to uncover RGB pad color tables and LED addresses, test Channel 1–16 solid/pulse/blink modes, run the Automated Sweeper, or send raw SysEx lighting frames with optional 7-bit Roland checksum calculation.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does macOS Gatekeeper prompt on first launch?</summary>
+            <div class="faq-answer">
+              MIDI Auditor uses ad-hoc code signing rather than a paid Apple Developer ID. Right-click <strong>Midi Auditor.app → Open</strong>, or run <code>xattr -cr "/Applications/Midi Auditor.app"</code> in Terminal.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / Cash App ($tylerneedsdollars) -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <p class="section-eyebrow">Support Open-Source MIDI Tools</p>
+            <h2 class="section-title">Tip the Developer via Cash App</h2>
+            <p class="section-desc" style="margin-top: 10px;">
+              Built and maintained independently by Tyler (<span class="mono">@appsscriptdev</span>). Tips via Cash App help keep MIDI Auditor and PlugitLive free and fund a paid Apple Developer ID for Gatekeeper-notarized Mac releases.
+            </p>
+            <div class="donate-actions">
+              <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="midi-auditor-support-donate-btn">
+                Donate via Cash App ($tylerneedsdollars)
+              </a>
+              <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="midi-auditor-support-copy-btn">
+                Copy $tylerneedsdollars
+              </button>
+            </div>
+            <div class="quick-amounts" aria-label="Quick tip amounts on Cash App">
+              <span class="quick-amounts-label">Quick amount:</span>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer" id="midi-auditor-tip-5">$5</a>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer" id="midi-auditor-tip-10">$10</a>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer" id="midi-auditor-tip-25">$25</a>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <span class="cashtag-pill">$tylerneedsdollars</span>
+            <div class="qr-frame">
+              <img src="../assets/img/cashapp-qr.svg" alt="Scan to tip $tylerneedsdollars on Cash App" width="176" height="176">
+            </div>
+            <span class="qr-caption">Scan with iPhone Camera or Cash App<br><code>cash.app/$tylerneedsdollars</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). MIDI Auditor is MIT open source.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../">Home</a>
+        <a href="../plugitlive/">PlugitLive</a>
+        <a href="https://github.com/appsscriptdev/midi-auditor" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Donate Modal -->
+  <div class="modal-backdrop" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="donate-modal-title">Support Tyler on Cash App</h2>
+        <button type="button" class="modal-close" id="donate-modal-close" aria-label="Close donate dialog">&times;</button>
+      </div>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+        Every tip goes directly toward free Apple Silicon audio &amp; MIDI software and Apple Developer notarization.
+      </p>
+      <div class="modal-qr-center">
+        <span class="cashtag-pill">$tylerneedsdollars</span>
+        <div class="qr-frame">
+          <img src="../assets/img/cashapp-qr.svg" alt="QR code for Cash App $tylerneedsdollars" width="176" height="176">
+        </div>
+      </div>
+      <div class="quick-amounts" style="justify-content: center; margin-bottom: 16px;">
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer" id="modal-tip-5">$5</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer" id="modal-tip-10">$10</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer" id="modal-tip-25">$25</a>
+      </div>
+      <div class="card-actions" style="justify-content: center;">
+        <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="modal-open-cashapp">Open Cash App</a>
+        <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="modal-copy-cashtag">Copy CashTag</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

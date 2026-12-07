@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive</title>
-  <meta name="description" content="Open-source Apple Silicon audio software by Tyler (@appsscriptdev). Download PlugitLive, a free ultra-low-latency live AU/VST3 plugin rack for macOS.">
+  <title>Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software | PlugitLive &amp; MIDI Auditor</title>
+  <meta name="description" content="Free, open-source macOS audio and MIDI tools by Tyler (@appsscriptdev): PlugitLive AU/VST3 live plugin rack for Apple Silicon and MIDI Auditor hardware MIDI reverse-engineering studio.">
   <meta name="author" content="Tyler (@appsscriptdev)">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#14171c">
@@ -19,17 +19,17 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tyler (@appsscriptdev)">
-  <meta property="og:title" content="Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive">
-  <meta property="og:description" content="Open-source Apple Silicon audio software. Download PlugitLive v0.2.0 — a free, ultra-low-latency live AU &amp; VST3 plugin rack for macOS.">
+  <meta property="og:title" content="Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software | PlugitLive &amp; MIDI Auditor">
+  <meta property="og:description" content="Free, open-source macOS software: PlugitLive live AU/VST3 plugin rack for Apple Silicon and MIDI Auditor hardware MIDI reverse-engineering &amp; virtual translator.">
   <meta property="og:url" content="https://appsscriptdev.github.io/">
   <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tyler (@appsscriptdev) and PlugitLive v0.2.0 Apple Silicon plugin rack interface">
+  <meta property="og:image:alt" content="Tyler (@appsscriptdev) — PlugitLive and MIDI Auditor macOS Audio &amp; MIDI Software">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive">
-  <meta name="twitter:description" content="Free, open-source Apple Silicon live AU/VST3 plugin rack and audio tools by Tyler (@appsscriptdev).">
+  <meta name="twitter:title" content="Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software">
+  <meta name="twitter:description" content="Free, open-source macOS audio &amp; MIDI tools: PlugitLive AU/VST3 live rack and MIDI Auditor hardware reverse-engineering studio.">
   <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
 
   <!-- Fonts -->
@@ -48,7 +48,7 @@
         "@id": "https://appsscriptdev.github.io/#website",
         "name": "Tyler (@appsscriptdev)",
         "url": "https://appsscriptdev.github.io/",
-        "description": "Open-source Apple Silicon audio software and PlugitLive by Tyler (@appsscriptdev)."
+        "description": "Open-source macOS audio and MIDI software by Tyler (@appsscriptdev), featuring PlugitLive and MIDI Auditor."
       },
       {
         "@type": "Person",
@@ -62,6 +62,7 @@
         ],
         "knowsAbout": [
           "CoreAudio HAL",
+          "CoreMIDI & IOKit",
           "AudioUnit and VST3 Plugin Hosting",
           "Apple Silicon Real-Time DSP",
           "macOS Audio Software"
@@ -88,6 +89,29 @@
           "priceCurrency": "USD"
         },
         "description": "Ultra-low-latency live AU and VST3 plugin rack optimized for Apple Silicon Macs with scoped parameter snapshots, Cue Set Lists, CoreMIDI recall, and sample-accurate PDC."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/midi-auditor/#software",
+        "name": "MIDI Auditor",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "MIDI Hardware Inspector and Virtual Translator",
+        "operatingSystem": "macOS 14+",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://appsscriptdev.github.io/midi-auditor/",
+        "downloadUrl": "https://github.com/appsscriptdev/midi-auditor/releases/download/v1.0.0/Midi-Auditor-macOS-v1.0.0.zip",
+        "codeRepository": "https://github.com/appsscriptdev/midi-auditor",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/midi-auditor-og.png",
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Native macOS hardware MIDI reverse-engineering studio, SysEx dynamic byte differ, 128-cell LED feedback lab, auto-mapper, and < 0.1 ms virtual MIDI translator."
       }
     ]
   }
@@ -108,6 +132,7 @@
         <a class="nav-link" href="#live-demo" id="nav-rack-demo">Rack Demo</a>
         <a class="nav-link" href="#projects" id="nav-projects">Projects</a>
         <a class="nav-link" href="./plugitlive/" id="nav-plugitlive">PlugitLive</a>
+        <a class="nav-link" href="./midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
         <a class="nav-link" href="#architecture" id="nav-architecture">Architecture</a>
         <a class="nav-link" href="#support" id="nav-support">Support</a>
       </nav>
@@ -134,6 +159,7 @@
         <a class="nav-link" href="#live-demo">Interactive Rack Demo</a>
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link" href="./plugitlive/">PlugitLive Documentation &amp; Download</a>
+        <a class="nav-link" href="./midi-auditor/">MIDI Auditor Documentation &amp; Install</a>
         <a class="nav-link" href="#architecture">Engineering Architecture</a>
         <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
         <a class="nav-link" href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub (@appsscriptdev)</a>
@@ -145,17 +171,17 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <p class="hero-kicker">Open-Source Apple Silicon Audio Software</p>
-        <h1 class="hero-title">Ultra-low-latency audio tools, built free for stage &amp; studio.</h1>
+        <p class="hero-kicker">Open-Source Apple Silicon Audio &amp; MIDI Software</p>
+        <h1 class="hero-title">Ultra-low-latency audio &amp; MIDI tools, built free for stage &amp; studio.</h1>
         <p class="hero-subtitle">
-          I’m Tyler (<span class="mono">@appsscriptdev</span>). I build native macOS audio software in C++ and Swift that eliminates proprietary hardware lock-in—starting with <strong>PlugitLive</strong>, a fast live AU &amp; VST3 plugin rack for Apple Silicon Macs.
+          I’m Tyler (<span class="mono">@appsscriptdev</span>). I build native macOS audio &amp; MIDI software in C++ and Swift—from <strong>PlugitLive</strong>, a live AU &amp; VST3 plugin rack for Apple Silicon, to <strong>MIDI Auditor</strong>, a hardware MIDI reverse-engineering lab and virtual translator.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg" target="_blank" rel="noopener noreferrer" id="hero-download-btn">
             Download PlugitLive v0.2.0 (.dmg)
           </a>
-          <a class="btn" href="./plugitlive/" id="hero-explore-btn">
-            Explore PlugitLive
+          <a class="btn" href="./midi-auditor/" id="hero-midi-auditor-btn">
+            Explore MIDI Auditor
           </a>
           <a class="btn btn-ghost" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="hero-donate-link">
             Tip via Cash App ($tylerneedsdollars)
@@ -434,22 +460,42 @@
             </div>
           </article>
 
-          <aside class="card card-upcoming">
-            <div>
-              <div class="project-meta-row">
-                <span class="tag">GitHub Portfolio</span>
-                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">@appsscriptdev</span>
+          <article class="card">
+            <div class="project-meta-row">
+              <div class="tag-list">
+                <span class="tag tag-accent">v1.0.0</span>
+                <span class="tag tag-green">MIT Open Source</span>
+                <span class="tag">macOS 14+</span>
               </div>
-              <h3 class="card-title">More Tools on GitHub</h3>
-              <p class="card-lead">
-                This site is built as a clean home base for my public projects. As new releases and utilities roll out—across live audio DSP, macOS hardware utilities, and developer tools—each release gets its own dedicated page here.
-              </p>
+              <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">Swift 6 • CoreMIDI • IOKit</span>
             </div>
+            <h3 class="card-title">MIDI Auditor — MIDI Reverse-Engineering &amp; Translator</h3>
+            <p class="card-lead">
+              Native macOS hardware MIDI inspector, 128-cell LED feedback lab, automatic control mapper, and system-wide virtual MIDI translator—exposing hidden SysEx and DAW ports down to the bit.
+            </p>
+            <ul class="feature-bullets">
+              <li><strong>Raw Wire X-Ray (<kbd>⌘1</kbd>):</strong> Inspect hex, binary nibbles, UMP words, microsecond <code>Δt</code> timing, 14-bit NRPNs, and live SysEx byte diffs.</li>
+              <li><strong>Control Map &amp; Health Doctor (<kbd>⌘2</kbd>):</strong> Touch-to-discover blueprints, relative encoder detection, switch bounce/pot jitter diagnostics, and <code>.md</code>/<code>.csv</code> export.</li>
+              <li><strong>128-Cell LED Feedback Lab (<kbd>⌘3</kbd>):</strong> Probe RGB pad velocity color tables, <code>Ch 1–16</code> blink/pulse modes, and custom SysEx frames.</li>
+              <li><strong>Virtual MIDI Translator (<kbd>⌘4</kbd>):</strong> Smart Learn (<kbd>⌘L</kbd>) + &lt; 0.1 ms system-wide virtual ports for Ableton, Logic, Rekordbox, and QLab.</li>
+            </ul>
             <div class="card-actions">
-              <a class="btn" href="https://github.com/appsscriptdev?tab=repositories" target="_blank" rel="noopener noreferrer" id="more-github-repos-link">Browse GitHub Repositories</a>
+              <a class="btn btn-primary" href="./midi-auditor/" id="project-midi-auditor-page">Full Product Guide &amp; Docs</a>
+              <a class="btn" href="https://github.com/appsscriptdev/midi-auditor/releases/download/v1.0.0/Midi-Auditor-macOS-v1.0.0.zip" target="_blank" rel="noopener noreferrer" id="project-midi-auditor-zip">Download v1.0.0 (.zip)</a>
+              <a class="btn btn-ghost" href="https://github.com/appsscriptdev/midi-auditor" target="_blank" rel="noopener noreferrer" id="project-midi-auditor-github">View Source on GitHub</a>
             </div>
-          </aside>
+          </article>
         </div>
+
+        <aside class="project-banner-more">
+          <div class="project-banner-more-copy">
+            <h3>More Open-Source Tools on GitHub (<span class="mono">@appsscriptdev</span>)</h3>
+            <p>
+              Explore additional macOS audio, CoreMIDI, and developer utilities—including <strong>Easy Control Edit</strong>, <strong>Frequency Trainer</strong>, and the <code>appsscriptdev/tap</code> Homebrew Cask tap.
+            </p>
+          </div>
+          <a class="btn" href="https://github.com/appsscriptdev?tab=repositories" target="_blank" rel="noopener noreferrer" id="more-github-repos-link">Browse GitHub Repositories</a>
+        </aside>
       </div>
     </section>
 
@@ -555,6 +601,7 @@
       <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Built with zero trackers and zero ad scripts.</span>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="./plugitlive/">PlugitLive</a>
+        <a href="./midi-auditor/">MIDI Auditor</a>
         <a href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
         <a href="./sitemap.xml">Sitemap</a>

@@ -885,8 +885,37 @@ input {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: 1.55fr 0.85fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.project-banner-more {
+  margin-top: 18px;
+  background: var(--bg-topbar);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.project-banner-more-copy {
+  max-width: 720px;
+}
+
+.project-banner-more-copy h3 {
+  margin: 0 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.project-banner-more-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
 .card {
@@ -896,6 +925,12 @@ input {
   padding: 24px;
   box-shadow: var(--shadow-card);
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .card-actions {
+  margin-top: auto;
 }
 
 .project-meta-row {
@@ -990,6 +1025,10 @@ input {
   border-radius: var(--radius-md);
   padding: 20px;
   min-width: 0;
+}
+
+.arch-card-wide {
+  grid-column: 1 / -1;
 }
 
 .arch-card-head {

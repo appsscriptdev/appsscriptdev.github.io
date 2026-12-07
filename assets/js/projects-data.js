@@ -26,5 +26,23 @@ window.TYLER_PROJECTS = [
       "https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg",
     cashtag: "$tylerneedsdollars",
     cashAppUrl: "https://cash.app/$tylerneedsdollars"
+  },
+  {
+    name: "MIDI Auditor",
+    slug: "midi-auditor",
+    version: "1.0.0",
+    platform: "macOS 14+",
+    license: "MIT",
+    price: "$0",
+    tags: ["Swift 6", "CoreMIDI", "IOKit", "SwiftUI", "SysEx"],
+    summary:
+      "Native macOS hardware MIDI reverse-engineering, 128-cell LED feedback lab, auto-mapper, and < 0.1 ms virtual MIDI translator.",
+    pageUrl: "/midi-auditor/",
+    githubUrl: "https://github.com/appsscriptdev/midi-auditor",
+    downloadUrl:
+      "https://github.com/appsscriptdev/midi-auditor/releases/download/v1.0.0/Midi-Auditor-macOS-v1.0.0.zip",
+    homebrewCommand: "brew install --cask appsscriptdev/tap/midi-auditor",
+    cashtag: "$tylerneedsdollars",
+    cashAppUrl: "https://cash.app/$tylerneedsdollars"
   }
 ];

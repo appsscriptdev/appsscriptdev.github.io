@@ -1,4 +1,4 @@
-# Tyler (`@appsscriptdev`) — Portfolio & PlugitLive Website
+# Tyler (`@appsscriptdev`) — Portfolio, PlugitLive & MIDI Auditor
 
 Zero-cost, SEO-optimized personal projects website built in pure HTML, Vanilla CSS, and Vanilla JS, styled after **PlugitLive**'s Charcoal (`#14171c`) & Electric Blue (`#38bdf8`) UI (`LookAndFeel.h`), with integrated **Cash App (`$tylerneedsdollars`)** support.
 
@@ -6,13 +6,16 @@ Zero-cost, SEO-optimized personal projects website built in pure HTML, Vanilla C
 
 ```text
 appsscriptdev.github.io/
-├── .nojekyll                  # Disable Jekyll on GitHub Pages
-├── 404.html                   # Branded 404 fallback page
-├── DEPLOY_AND_SEO_GUIDE.md    # $0 GitHub Pages + Google Search Console launch checklist
+├── .nojekyll                      # Disable Jekyll on GitHub Pages
+├── 404.html                       # Branded 404 fallback page
+├── DEPLOY_AND_SEO_GUIDE.md        # $0 GitHub Pages + Google Search Console launch checklist
 ├── README.md
-├── index.html                 # Main portfolio + interactive PlugitLive rack demo
+├── googlecb853542ddd6f852.html    # Google Search Console HTML verification file
+├── index.html                     # Main portfolio + interactive PlugitLive rack demo
+├── midi-auditor/
+│   └── index.html                 # Dedicated SEO product page for MIDI Auditor v1.0.0
 ├── plugitlive/
-│   └── index.html             # Dedicated SEO product page for PlugitLive v0.2.0
+│   └── index.html                 # Dedicated SEO product page for PlugitLive v0.2.0
 ├── robots.txt
 ├── site.webmanifest
 ├── sitemap.xml
@@ -20,10 +23,11 @@ appsscriptdev.github.io/
     ├── css/styles.css
     ├── img/
     │   ├── apple-touch-icon.png
-    │   ├── cashapp-qr.svg     # Verified QR code for https://cash.app/$tylerneedsdollars
+    │   ├── cashapp-qr.svg         # Verified QR code for https://cash.app/$tylerneedsdollars
     │   ├── favicon.svg
     │   ├── icon-192.png
     │   ├── icon-512.png
+    │   ├── midi-auditor-og.png
     │   ├── og-card.png
     │   └── plugitlive-og.png
     └── js/
@@ -40,9 +44,9 @@ python3 -m http.server 8000
 
 ## Adding Future Projects
 
-1. Create a folder for the project (e.g. `midi-auditor/index.html`) with unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph tags, and JSON-LD `SoftwareApplication` schema.
+1. Create a folder for the project (e.g. `easy-control-edit/index.html`) with unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph tags, and JSON-LD `SoftwareApplication` schema.
 2. Add a static project card in `index.html` under `#projects` and optionally add an entry to `assets/js/projects-data.js`.
-3. Add the new canonical URL to `sitemap.xml` and re-submit `sitemap.xml` in Google Search Console.
+3. Add the new canonical URL to `sitemap.xml` and resubmit `sitemap.xml` in Google Search Console.
 
 ## Launch & Google Indexing
 
