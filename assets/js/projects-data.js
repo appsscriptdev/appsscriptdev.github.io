@@ -1,0 +1,30 @@
+/**
+ * Project catalog for Tyler (@appsscriptdev).
+ * Note: Core SEO markup is rendered directly inside index.html so search engines
+ * index all details without JavaScript. Use this registry when adding new tools
+ * or rendering dynamic views.
+ *
+ * To add a new project in the future:
+ * 1. Append an entry below.
+ * 2. Add a static project card in index.html under #projects.
+ * 3. Create /<slug>/index.html and add its URL to sitemap.xml.
+ */
+window.TYLER_PROJECTS = [
+  {
+    name: "PlugitLive",
+    slug: "plugitlive",
+    version: "0.2.0",
+    platform: "macOS (Apple Silicon ARM64)",
+    license: "Open Source",
+    price: "$0",
+    tags: ["C++20", "JUCE", "CoreAudio HAL", "AU / VST3", "CoreMIDI"],
+    summary:
+      "Ultra-low-latency live AU and VST3 plugin rack for Apple Silicon Macs with scoped parameter snapshots, Cue Set Lists, CoreMIDI recall, and sample-accurate PDC.",
+    pageUrl: "/plugitlive/",
+    githubUrl: "https://github.com/appsscriptdev/PlugitLive",
+    downloadUrl:
+      "https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg",
+    cashtag: "$tylerneedsdollars",
+    cashAppUrl: "https://cash.app/$tylerneedsdollars"
+  }
+];

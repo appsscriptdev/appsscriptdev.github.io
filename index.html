@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive</title>
+  <meta name="description" content="Open-source Apple Silicon audio software by Tyler (@appsscriptdev). Download PlugitLive, a free ultra-low-latency live AU/VST3 plugin rack for macOS.">
+  <meta name="author" content="Tyler (@appsscriptdev)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14171c">
+  <!-- Google Search Console: paste your verification token below before publishing -->
+  <!-- <meta name="google-site-verification" content="PASTE_YOUR_TOKEN_HERE"> -->
+
+  <link rel="canonical" href="https://appsscriptdev.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tyler (@appsscriptdev)">
+  <meta property="og:title" content="Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive">
+  <meta property="og:description" content="Open-source Apple Silicon audio software. Download PlugitLive v0.2.0 — a free, ultra-low-latency live AU &amp; VST3 plugin rack for macOS.">
+  <meta property="og:url" content="https://appsscriptdev.github.io/">
+  <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tyler (@appsscriptdev) and PlugitLive v0.2.0 Apple Silicon plugin rack interface">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tyler (@appsscriptdev) — Native macOS Audio Software &amp; PlugitLive">
+  <meta name="twitter:description" content="Free, open-source Apple Silicon live AU/VST3 plugin rack and audio tools by Tyler (@appsscriptdev).">
+  <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://appsscriptdev.github.io/#website",
+        "name": "Tyler (@appsscriptdev)",
+        "url": "https://appsscriptdev.github.io/",
+        "description": "Open-source Apple Silicon audio software and PlugitLive by Tyler (@appsscriptdev)."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://appsscriptdev.github.io/#tyler",
+        "name": "Tyler",
+        "alternateName": "appsscriptdev",
+        "url": "https://appsscriptdev.github.io/",
+        "sameAs": [
+          "https://github.com/appsscriptdev",
+          "https://cash.app/$tylerneedsdollars"
+        ],
+        "knowsAbout": [
+          "CoreAudio HAL",
+          "AudioUnit and VST3 Plugin Hosting",
+          "Apple Silicon Real-Time DSP",
+          "macOS Audio Software"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/plugitlive/#software",
+        "name": "PlugitLive",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Live Audio Plugin Rack",
+        "operatingSystem": "macOS 14+ (Apple Silicon ARM64)",
+        "softwareVersion": "0.2.0",
+        "url": "https://appsscriptdev.github.io/plugitlive/",
+        "downloadUrl": "https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg",
+        "codeRepository": "https://github.com/appsscriptdev/PlugitLive",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/plugitlive-og.png",
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Ultra-low-latency live AU and VST3 plugin rack optimized for Apple Silicon Macs with scoped parameter snapshots, Cue Set Lists, CoreMIDI recall, and sample-accurate PDC."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" id="nav-brand-home">
+        <img class="brand-mark" src="./assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Tyler</span>
+        <span class="brand-handle">@appsscriptdev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#live-demo" id="nav-rack-demo">Rack Demo</a>
+        <a class="nav-link" href="#projects" id="nav-projects">Projects</a>
+        <a class="nav-link" href="./plugitlive/" id="nav-plugitlive">PlugitLive</a>
+        <a class="nav-link" href="#architecture" id="nav-architecture">Architecture</a>
+        <a class="nav-link" href="#support" id="nav-support">Support</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost btn-desktop-only" href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer" id="nav-github-link">
+          GitHub
+        </a>
+        <button type="button" class="btn btn-sm btn-cashapp" data-open-donate-modal id="nav-donate-btn">
+          Donate $tylerneedsdollars
+        </button>
+        <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link" href="#live-demo">Interactive Rack Demo</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="./plugitlive/">PlugitLive Documentation &amp; Download</a>
+        <a class="nav-link" href="#architecture">Engineering Architecture</a>
+        <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
+        <a class="nav-link" href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub (@appsscriptdev)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">Open-Source Apple Silicon Audio Software</p>
+        <h1 class="hero-title">Ultra-low-latency audio tools, built free for stage &amp; studio.</h1>
+        <p class="hero-subtitle">
+          I’m Tyler (<span class="mono">@appsscriptdev</span>). I build native macOS audio software in C++ and Swift that eliminates proprietary hardware lock-in—starting with <strong>PlugitLive</strong>, a fast live AU &amp; VST3 plugin rack for Apple Silicon Macs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg" target="_blank" rel="noopener noreferrer" id="hero-download-btn">
+            Download PlugitLive v0.2.0 (.dmg)
+          </a>
+          <a class="btn" href="./plugitlive/" id="hero-explore-btn">
+            Explore PlugitLive
+          </a>
+          <a class="btn btn-ghost" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="hero-donate-link">
+            Tip via Cash App ($tylerneedsdollars)
+          </a>
+        </div>
+
+        <div class="spec-strip" aria-label="PlugitLive key specifications">
+          <div class="spec-cell">
+            <span class="spec-label">Audio Engine</span>
+            <span class="spec-value is-accent">Direct CoreAudio HAL</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Plugin Formats</span>
+            <span class="spec-value">AudioUnit &amp; VST3</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Phase Alignment</span>
+            <span class="spec-value">Sample-Accurate PDC</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Target &amp; Price</span>
+            <span class="spec-value is-green">macOS ARM64 • $0 Free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive PlugitLive Rack Simulator -->
+    <section class="section" id="live-demo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Interactive Signal-Flow Preview</p>
+            <h2 class="section-title">Test PlugitLive’s Scoped Snapshots &amp; PDC Alignment</h2>
+            <p class="section-desc">
+              Toggle plugin bypass (<span class="mono">B</span>), switch Cue Set List snapshots, or mute channels below to see how PlugitLive automatically aligns every strip’s delay compensation in samples.
+            </p>
+          </div>
+        </div>
+
+        <div class="rack-shell" id="plugitlive-rack" aria-label="Interactive PlugitLive studio rack simulator">
+          <div class="rack-topbar">
+            <div class="rack-topbar-left">
+              <span class="rack-app-title">PlugitLive v0.2.0</span>
+              <span class="rack-audio-status">48 kHz • 64 smp • CoreAudio HAL</span>
+            </div>
+            <div class="rack-topbar-right">
+              <div class="cpu-gauge" aria-live="polite">
+                <span id="rack-cpu-text">CPU 11.8%</span>
+                <div class="cpu-bar-bg" aria-hidden="true">
+                  <div class="cpu-bar-fill" id="rack-cpu-fill"></div>
+                  <div class="cpu-bar-peak"></div>
+                </div>
+              </div>
+              <span class="rtl-badge" id="rack-rtl-readout" aria-live="polite">RTL 3.1 ms (PDC 64 smp)</span>
+            </div>
+          </div>
+
+          <div class="cue-bar">
+            <div class="snapshot-group" role="group" aria-label="Cue Set List Snapshots">
+              <span class="cue-label">Cue Set List:</span>
+              <button type="button" class="rack-btn is-active" data-snapshot-id="verse" id="snap-verse-btn" aria-pressed="true">01 Verse — Dry</button>
+              <button type="button" class="rack-btn" data-snapshot-id="chorus" id="snap-chorus-btn" aria-pressed="false">02 Chorus — Big Verb</button>
+              <button type="button" class="rack-btn" data-snapshot-id="bridge" id="snap-bridge-btn" aria-pressed="false">03 Bridge — Auto-Key</button>
+            </div>
+            <div class="snapshot-group">
+              <button type="button" class="rack-btn" id="cue-prev-btn" aria-label="Fire previous cue">&lt; Prev</button>
+              <button type="button" class="rack-btn" id="cue-next-btn" aria-label="Fire next cue">Next &gt;</button>
+            </div>
+          </div>
+
+          <div class="rack-channels">
+            <!-- Channel 1: Lead Vocal -->
+            <article class="channel-strip" data-channel="vocal">
+              <div class="strip-head">
+                <span class="strip-title">Lead Vocal</span>
+                <span class="strip-index">CH 1 • MONO</span>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Input</span>
+                <span class="io-val">In 1 (Mic Pre)</span>
+              </div>
+              <div class="slot-list">
+                <div class="plugin-slot is-bypassed" id="slot-vocal-tune" data-plugin-slot data-latency-smp="64">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">Waves Tune RT [AU]</span>
+                    <span class="plugin-smp">64 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="true" title="Bypass Waves Tune RT" id="bypass-vocal-tune">B</button>
+                </div>
+                <div class="plugin-slot" id="slot-vocal-1176" data-plugin-slot data-latency-smp="64">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">1176 Rev A [AU]</span>
+                    <span class="plugin-smp">64 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="false" title="Bypass 1176 Rev A" id="bypass-vocal-1176">B</button>
+                </div>
+                <div class="plugin-slot" id="slot-vocal-eq" data-plugin-slot data-latency-smp="0">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">Pro-Q 3 Live [VST3]</span>
+                    <span class="plugin-smp">0 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="false" title="Bypass Pro-Q 3 Live" id="bypass-vocal-eq">B</button>
+                </div>
+              </div>
+              <div class="delay-gauge">
+                <div class="delay-top" data-delay-top>Delay: 64 smp (1.3 ms)</div>
+                <div class="delay-bar" aria-hidden="true">
+                  <div class="delay-own" data-delay-own style="width:100%;"></div>
+                  <div class="delay-comp" data-delay-comp style="width:0%;"></div>
+                </div>
+                <div class="delay-status is-ref" data-delay-status>SYNC REF • Highest Latency</div>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Output</span>
+                <span class="io-val">Out 1-2 (Main L/R)</span>
+              </div>
+              <div class="strip-fader-row">
+                <div class="meter-wrap">
+                  <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-meter-fill style="width:66%;"></div></div>
+                  <button type="button" class="mute-btn" data-mute-btn aria-pressed="false" title="Mute Lead Vocal" id="mute-vocal-btn">M</button>
+                </div>
+                <div class="gain-row">
+                  <label class="sr-only" for="gain-vocal-slider">Lead Vocal Gain</label>
+                  <input type="range" class="gain-slider" id="gain-vocal-slider" data-gain-slider min="-48" max="12" step="0.5" value="0">
+                  <span class="gain-readout" data-gain-readout>0.0 dB</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Channel 2: Keys Stereo -->
+            <article class="channel-strip" data-channel="keys">
+              <div class="strip-head">
+                <span class="strip-title">Keys Stereo</span>
+                <span class="strip-index">CH 2 • STEREO</span>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Input</span>
+                <span class="io-val">In 3-4 (Stage Piano)</span>
+              </div>
+              <div class="slot-list">
+                <div class="plugin-slot" id="slot-keys-comp" data-plugin-slot data-latency-smp="32">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">SSL G-Comp [AU]</span>
+                    <span class="plugin-smp">32 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="false" title="Bypass SSL G-Comp" id="bypass-keys-comp">B</button>
+                </div>
+                <div class="plugin-slot is-bypassed" id="slot-keys-verb" data-plugin-slot data-latency-smp="0">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">VintageVerb [AU]</span>
+                    <span class="plugin-smp">0 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="true" title="Bypass VintageVerb" id="bypass-keys-verb">B</button>
+                </div>
+              </div>
+              <div class="delay-gauge">
+                <div class="delay-top" data-delay-top>Delay: 32 smp (0.7 ms)</div>
+                <div class="delay-bar" aria-hidden="true">
+                  <div class="delay-own" data-delay-own style="width:50%;"></div>
+                  <div class="delay-comp" data-delay-comp style="width:50%;"></div>
+                </div>
+                <div class="delay-status is-pdc" data-delay-status>+32 smp PDC → 64 smp</div>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Output</span>
+                <span class="io-val">Out 1-2 (Main L/R)</span>
+              </div>
+              <div class="strip-fader-row">
+                <div class="meter-wrap">
+                  <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-meter-fill style="width:54%;"></div></div>
+                  <button type="button" class="mute-btn" data-mute-btn aria-pressed="false" title="Mute Keys Stereo" id="mute-keys-btn">M</button>
+                </div>
+                <div class="gain-row">
+                  <label class="sr-only" for="gain-keys-slider">Keys Stereo Gain</label>
+                  <input type="range" class="gain-slider" id="gain-keys-slider" data-gain-slider min="-48" max="12" step="0.5" value="-2">
+                  <span class="gain-readout" data-gain-readout>-2.0 dB</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Channel 3: Acoustic GTR -->
+            <article class="channel-strip" data-channel="gtr">
+              <div class="strip-head">
+                <span class="strip-title">Acoustic GTR</span>
+                <span class="strip-index">CH 3 • MONO</span>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Input</span>
+                <span class="io-val">In 2 (DI Box)</span>
+              </div>
+              <div class="slot-list">
+                <div class="plugin-slot" id="slot-gtr-pre" data-plugin-slot data-latency-smp="16">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">Neve 1073 [AU]</span>
+                    <span class="plugin-smp">16 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="false" title="Bypass Neve 1073" id="bypass-gtr-pre">B</button>
+                </div>
+                <div class="plugin-slot is-bypassed" id="slot-gtr-delay" data-plugin-slot data-latency-smp="0">
+                  <div class="plugin-pill">
+                    <span class="plugin-name">Tape Delay [VST3]</span>
+                    <span class="plugin-smp">0 smp</span>
+                  </div>
+                  <button type="button" class="bypass-btn" data-bypass-btn aria-pressed="true" title="Bypass Tape Delay" id="bypass-gtr-delay">B</button>
+                </div>
+              </div>
+              <div class="delay-gauge">
+                <div class="delay-top" data-delay-top>Delay: 16 smp (0.3 ms)</div>
+                <div class="delay-bar" aria-hidden="true">
+                  <div class="delay-own" data-delay-own style="width:25%;"></div>
+                  <div class="delay-comp" data-delay-comp style="width:75%;"></div>
+                </div>
+                <div class="delay-status is-pdc" data-delay-status>+48 smp PDC → 64 smp</div>
+              </div>
+              <div class="io-row">
+                <span class="io-key">Output</span>
+                <span class="io-val">Out 3-4 (IEM Bus)</span>
+              </div>
+              <div class="strip-fader-row">
+                <div class="meter-wrap">
+                  <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-meter-fill style="width:48%;"></div></div>
+                  <button type="button" class="mute-btn" data-mute-btn aria-pressed="false" title="Mute Acoustic GTR" id="mute-gtr-btn">M</button>
+                </div>
+                <div class="gain-row">
+                  <label class="sr-only" for="gain-gtr-slider">Acoustic GTR Gain</label>
+                  <input type="range" class="gain-slider" id="gain-gtr-slider" data-gain-slider min="-48" max="12" step="0.5" value="-1.5">
+                  <span class="gain-readout" data-gain-readout>-1.5 dB</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="rack-footnote">
+            <span>Tip: Try clicking <strong>03 Bridge — Auto-Key</strong> or toggling <span class="mono">B</span> on <strong>Waves Tune RT [AU]</strong> to watch PDC jump from 64 smp to 128 smp in real time.</span>
+            <span class="mono">Cyan = Chain Latency • Amber = PDC Compensation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Featured Software</p>
+            <h2 class="section-title">Projects by Tyler</h2>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card">
+            <div class="project-meta-row">
+              <div class="tag-list">
+                <span class="tag tag-accent">v0.2.0</span>
+                <span class="tag tag-green">Free &amp; Open Source</span>
+                <span class="tag">macOS Apple Silicon</span>
+              </div>
+              <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">C++20 • JUCE • CoreAudio HAL</span>
+            </div>
+            <h3 class="card-title">PlugitLive — Live AU &amp; VST3 Plugin Rack</h3>
+            <p class="card-lead">
+              Your favorite AudioUnit and VST3 plugins, live on stage—inspired by Waves SoundGrid Native and LiveProfessor, engineered from the ground up for Apple Silicon without proprietary hardware lock-in.
+            </p>
+            <ul class="feature-bullets">
+              <li><strong>Surgical Scoped Snapshots &amp; Groups:</strong> Recall only selected parameters (like <em>Key</em> and <em>Scale</em>) without touching EQ, dynamics, or other strips.</li>
+              <li><strong>Cue Set Lists &amp; CoreMIDI Learn:</strong> Step through song-by-song cues with <kbd>⌘[</kbd> / <kbd>⌘]</kbd>, custom hotkeys, or any MIDI foot pedal.</li>
+              <li><strong>Sample-Accurate PDC &amp; Sync Gauges:</strong> Automatic clickless delay compensation keeps parallel channels phase-locked to the exact sample.</li>
+              <li><strong>Auto-Saved <code>.plugitlive</code> Show Files:</strong> Active sessions auto-save every 30 seconds and on quit so a live show never loses state.</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./plugitlive/" id="project-plugitlive-page">Full Product Guide &amp; Docs</a>
+              <a class="btn" href="https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg" target="_blank" rel="noopener noreferrer" id="project-plugitlive-dmg">Download v0.2.0 (.dmg)</a>
+              <a class="btn btn-ghost" href="https://github.com/appsscriptdev/PlugitLive" target="_blank" rel="noopener noreferrer" id="project-plugitlive-github">View Source on GitHub</a>
+            </div>
+          </article>
+
+          <aside class="card card-upcoming">
+            <div>
+              <div class="project-meta-row">
+                <span class="tag">GitHub Portfolio</span>
+                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">@appsscriptdev</span>
+              </div>
+              <h3 class="card-title">More Tools on GitHub</h3>
+              <p class="card-lead">
+                This site is built as a clean home base for my public projects. As new releases and utilities roll out—across live audio DSP, macOS hardware utilities, and developer tools—each release gets its own dedicated page here.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a class="btn" href="https://github.com/appsscriptdev?tab=repositories" target="_blank" rel="noopener noreferrer" id="more-github-repos-link">Browse GitHub Repositories</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Under the Hood</p>
+            <h2 class="section-title">Engineered for Sub-Millisecond Live Reliability</h2>
+            <p class="section-desc">
+              Real-world design choices inside PlugitLive that deliver hardware-minimum round-trip latency and glitch-free stability on M-series Macs.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Direct CoreAudio HAL &amp; Private Aggregate Device</h3>
+              <span class="arch-num">01</span>
+            </div>
+            <p>
+              Uses a single <code>AudioDeviceCreateIOProcID</code> callback on duplex interfaces—and automatically builds a zero-FIFO Private CoreAudio Aggregate Device with drift compensation when mixing separate input and output hardware.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Apple Silicon Real-Time Worker Pool</h3>
+              <span class="arch-num">02</span>
+            </div>
+            <p>
+              Processes independent channel strips concurrently across Performance cores using Mach <code>THREAD_TIME_CONSTRAINT_POLICY</code>, <code>os_workgroup_join</code>, and hybrid spin-before-sleep sync for tight 32/64-sample buffers.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Lock-Free RCU Audio Graph</h3>
+              <span class="arch-num">03</span>
+            </div>
+            <p>
+              Adding channels, reordering strips, loading plugins, and recalling snapshots publish immutable <code>RenderGraph</code> snapshots atomically with epoch-based reclamation—zero mutexes and zero heap allocations on the audio thread.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Out-of-Process Plugin Scanner &amp; Exact Prep</h3>
+              <span class="arch-num">04</span>
+            </div>
+            <p>
+              <code>PlugitLiveScanner</code> isolates AU and VST3 scanning in background helper processes with per-plugin timeouts, while live plugins are prepared at the exact hardware buffer size to avoid hidden lookahead bloat.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / Cash App Donation ($tylerneedsdollars) -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <p class="section-eyebrow">Support Open-Source Audio Tools</p>
+            <h2 class="section-title">Keep PlugitLive Free &amp; Fund Notarized Builds</h2>
+            <p class="section-desc" style="margin-top: 10px;">
+              PlugitLive is 100% free and open source—no subscriptions, no hardware dongles, and no feature paywalls. If it helped run your live rig or saved you from buying a proprietary host, consider tossing a tip on Cash App to support ongoing development and fund a paid Apple Developer ID for Gatekeeper-notarized downloads.
+            </p>
+
+            <div class="donate-actions">
+              <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="support-donate-btn">
+                Donate via Cash App ($tylerneedsdollars)
+              </a>
+              <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="support-copy-cashtag-btn">
+                Copy $tylerneedsdollars
+              </button>
+            </div>
+
+            <div class="quick-amounts" aria-label="Quick tip amounts on Cash App">
+              <span class="quick-amounts-label">Quick amount:</span>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer" id="support-tip-5">$5</a>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer" id="support-tip-10">$10</a>
+              <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer" id="support-tip-25">$25</a>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <span class="cashtag-pill">$tylerneedsdollars</span>
+            <div class="qr-frame">
+              <img src="./assets/img/cashapp-qr.svg" alt="Scan to tip $tylerneedsdollars on Cash App" width="176" height="176">
+            </div>
+            <span class="qr-caption">Scan with iPhone Camera or Cash App<br><code>cash.app/$tylerneedsdollars</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Built with zero trackers and zero ad scripts.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="./plugitlive/">PlugitLive</a>
+        <a href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Donate Modal -->
+  <div class="modal-backdrop" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="donate-modal-title">Support Tyler on Cash App</h2>
+        <button type="button" class="modal-close" id="donate-modal-close" aria-label="Close donate dialog">&times;</button>
+      </div>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+        Every tip goes directly toward free Apple Silicon audio software and Apple Developer notarization.
+      </p>
+      <div class="modal-qr-center">
+        <span class="cashtag-pill">$tylerneedsdollars</span>
+        <div class="qr-frame">
+          <img src="./assets/img/cashapp-qr.svg" alt="QR code for Cash App $tylerneedsdollars" width="176" height="176">
+        </div>
+      </div>
+      <div class="quick-amounts" style="justify-content: center; margin-bottom: 16px;">
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer" id="modal-tip-5">$5</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer" id="modal-tip-10">$10</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer" id="modal-tip-25">$25</a>
+      </div>
+      <div class="card-actions" style="justify-content: center;">
+        <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="modal-open-cashapp">Open Cash App</a>
+        <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="modal-copy-cashtag">Copy CashTag</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/js/projects-data.js" defer></script>
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
