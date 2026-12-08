@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software | PlugitLive &amp; MIDI Auditor</title>
-  <meta name="description" content="Free, open-source macOS audio and MIDI tools by Tyler (@appsscriptdev): PlugitLive AU/VST3 live plugin rack for Apple Silicon and MIDI Auditor hardware MIDI reverse-engineering studio.">
+  <title>Tyler (@appsscriptdev) — Native macOS &amp; iOS Audio Software | PlugitLive, MIDI Auditor &amp; Frequency Trainer</title>
+  <meta name="description" content="Free, open-source macOS and iOS audio/MIDI tools by Tyler (@appsscriptdev): PlugitLive AU/VST3 live rack, MIDI Auditor hardware reverse-engineering studio, and Frequency Trainer.">
   <meta name="author" content="Tyler (@appsscriptdev)">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#14171c">
@@ -19,17 +19,17 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tyler (@appsscriptdev)">
-  <meta property="og:title" content="Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software | PlugitLive &amp; MIDI Auditor">
-  <meta property="og:description" content="Free, open-source macOS software: PlugitLive live AU/VST3 plugin rack for Apple Silicon and MIDI Auditor hardware MIDI reverse-engineering &amp; virtual translator.">
+  <meta property="og:title" content="Tyler (@appsscriptdev) — Native macOS &amp; iOS Audio Software">
+  <meta property="og:description" content="Free, open-source Apple audio &amp; MIDI tools: PlugitLive live AU/VST3 rack, MIDI Auditor reverse-engineering lab, and Frequency Trainer for iOS &amp; macOS.">
   <meta property="og:url" content="https://appsscriptdev.github.io/">
   <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tyler (@appsscriptdev) — PlugitLive and MIDI Auditor macOS Audio &amp; MIDI Software">
+  <meta property="og:image:alt" content="Tyler (@appsscriptdev) — PlugitLive, MIDI Auditor, and Frequency Trainer">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tyler (@appsscriptdev) — Native macOS Audio &amp; MIDI Software">
-  <meta name="twitter:description" content="Free, open-source macOS audio &amp; MIDI tools: PlugitLive AU/VST3 live rack and MIDI Auditor hardware reverse-engineering studio.">
+  <meta name="twitter:title" content="Tyler (@appsscriptdev) — Native macOS &amp; iOS Audio Software">
+  <meta name="twitter:description" content="Free, open-source audio &amp; MIDI tools: PlugitLive, MIDI Auditor, and Frequency Trainer.">
   <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/og-card.png">
 
   <!-- Fonts -->
@@ -48,7 +48,7 @@
         "@id": "https://appsscriptdev.github.io/#website",
         "name": "Tyler (@appsscriptdev)",
         "url": "https://appsscriptdev.github.io/",
-        "description": "Open-source macOS audio and MIDI software by Tyler (@appsscriptdev), featuring PlugitLive and MIDI Auditor."
+        "description": "Open-source macOS and iOS audio and MIDI software by Tyler (@appsscriptdev), featuring PlugitLive, MIDI Auditor, and Frequency Trainer."
       },
       {
         "@type": "Person",
@@ -63,9 +63,10 @@
         "knowsAbout": [
           "CoreAudio HAL",
           "CoreMIDI & IOKit",
+          "AVAudioEngine & SwiftUI",
           "AudioUnit and VST3 Plugin Hosting",
           "Apple Silicon Real-Time DSP",
-          "macOS Audio Software"
+          "macOS & iOS Audio Software"
         ]
       },
       {
@@ -112,6 +113,27 @@
           "priceCurrency": "USD"
         },
         "description": "Native macOS hardware MIDI reverse-engineering studio, SysEx dynamic byte differ, 128-cell LED feedback lab, auto-mapper, and < 0.1 ms virtual MIDI translator."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/frequency-trainer/#software",
+        "name": "Frequency Trainer",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Audio Engineering Ear Training",
+        "operatingSystem": "iOS 17.0+, iPadOS 17.0+, macOS 14.0+",
+        "softwareVersion": "1.0",
+        "url": "https://appsscriptdev.github.io/frequency-trainer/",
+        "codeRepository": "https://github.com/appsscriptdev/FrequencyTrainer",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/frequency-trainer-og.png",
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "iOS and macOS ear-training app for audio engineers: identify sine waves and pink-noise EQ boosts across a 25-pitch graded challenge with real-time AVAudioEngine synthesis."
       }
     ]
   }
@@ -133,7 +155,7 @@
         <a class="nav-link" href="#projects" id="nav-projects">Projects</a>
         <a class="nav-link" href="./plugitlive/" id="nav-plugitlive">PlugitLive</a>
         <a class="nav-link" href="./midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
-        <a class="nav-link" href="#architecture" id="nav-architecture">Architecture</a>
+        <a class="nav-link" href="./frequency-trainer/" id="nav-frequency-trainer">Frequency Trainer</a>
         <a class="nav-link" href="#support" id="nav-support">Support</a>
       </nav>
 
@@ -160,6 +182,7 @@
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link" href="./plugitlive/">PlugitLive Documentation &amp; Download</a>
         <a class="nav-link" href="./midi-auditor/">MIDI Auditor Documentation &amp; Install</a>
+        <a class="nav-link" href="./frequency-trainer/">Frequency Trainer (iOS &amp; macOS)</a>
         <a class="nav-link" href="#architecture">Engineering Architecture</a>
         <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
         <a class="nav-link" href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub (@appsscriptdev)</a>
@@ -174,14 +197,14 @@
         <p class="hero-kicker">Open-Source Apple Silicon Audio &amp; MIDI Software</p>
         <h1 class="hero-title">Ultra-low-latency audio &amp; MIDI tools, built free for stage &amp; studio.</h1>
         <p class="hero-subtitle">
-          I’m Tyler (<span class="mono">@appsscriptdev</span>). I build native macOS audio &amp; MIDI software in C++ and Swift—from <strong>PlugitLive</strong>, a live AU &amp; VST3 plugin rack for Apple Silicon, to <strong>MIDI Auditor</strong>, a hardware MIDI reverse-engineering lab and virtual translator.
+          I’m Tyler (<span class="mono">@appsscriptdev</span>). I build native macOS and iOS audio software in C++ and Swift—including <strong>PlugitLive</strong> (AU/VST3 live rack), <strong>MIDI Auditor</strong> (hardware reverse-engineering lab), and <strong>Frequency Trainer</strong> (EQ ear-training for engineers).
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/appsscriptdev/PlugitLive/releases/download/v0.2.0/PlugitLive-0.2.0-arm64.dmg" target="_blank" rel="noopener noreferrer" id="hero-download-btn">
             Download PlugitLive v0.2.0 (.dmg)
           </a>
-          <a class="btn" href="./midi-auditor/" id="hero-midi-auditor-btn">
-            Explore MIDI Auditor
+          <a class="btn" href="./frequency-trainer/" id="hero-freq-trainer-btn">
+            Explore Frequency Trainer
           </a>
           <a class="btn btn-ghost" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="hero-donate-link">
             Tip via Cash App ($tylerneedsdollars)
@@ -485,13 +508,39 @@
               <a class="btn btn-ghost" href="https://github.com/appsscriptdev/midi-auditor" target="_blank" rel="noopener noreferrer" id="project-midi-auditor-github">View Source on GitHub</a>
             </div>
           </article>
+
+          <article class="card">
+            <div class="project-meta-row">
+              <div class="tag-list">
+                <span class="tag tag-accent">v1.0</span>
+                <span class="tag tag-green">Free • Zero Tracking</span>
+                <span class="tag">iOS 17+ &amp; macOS 14+</span>
+              </div>
+              <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">SwiftUI • AVAudioEngine</span>
+            </div>
+            <h3 class="card-title">Frequency Trainer — EQ Ear Training Studio</h3>
+            <p class="card-lead">
+              iPhone, iPad, and Mac ear-training app for audio engineers: identify sine waves and pink-noise EQ boosts across a 25-pitch adaptive challenge.
+            </p>
+            <ul class="feature-bullets">
+              <li><strong>Real-Time DSP Engine:</strong> Phase-continuous sine waves, Paul Kellet 7-pole pink noise, RBJ parametric EQ, and live A/B bypass.</li>
+              <li><strong>Levels 1–10 Adaptive Grading:</strong> Scales down to subtle <code>+2.0 dB</code> micro boosts with <code>S</code>–<code>F</code> octave &amp; cents scoring.</li>
+              <li><strong>Sub-Bass Speaker Guard:</strong> Filters inaudible <code>&lt; 90 Hz</code> tones on built-in speakers; unlocks full <code>20 Hz–20 kHz</code> on headphones.</li>
+              <li><strong>App Store Privacy:</strong> Zero data collection, zero subscriptions, and 100% on-device stats.</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./frequency-trainer/" id="project-ft-page">Marketing Page &amp; Demo</a>
+              <a class="btn" href="./frequency-trainer/privacy/" id="project-ft-privacy">Privacy Policy</a>
+              <a class="btn btn-ghost" href="https://github.com/appsscriptdev/FrequencyTrainer" target="_blank" rel="noopener noreferrer" id="project-ft-github">Source</a>
+            </div>
+          </article>
         </div>
 
         <aside class="project-banner-more">
           <div class="project-banner-more-copy">
             <h3>More Open-Source Tools on GitHub (<span class="mono">@appsscriptdev</span>)</h3>
             <p>
-              Explore additional macOS audio, CoreMIDI, and developer utilities—including <strong>Easy Control Edit</strong>, <strong>Frequency Trainer</strong>, and the <code>appsscriptdev/tap</code> Homebrew Cask tap.
+              Explore additional macOS audio, CoreMIDI, and developer utilities—including <strong>Easy Control Edit</strong> and the <code>appsscriptdev/tap</code> Homebrew Cask tap.
             </p>
           </div>
           <a class="btn" href="https://github.com/appsscriptdev?tab=repositories" target="_blank" rel="noopener noreferrer" id="more-github-repos-link">Browse GitHub Repositories</a>
@@ -602,6 +651,7 @@
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="./plugitlive/">PlugitLive</a>
         <a href="./midi-auditor/">MIDI Auditor</a>
+        <a href="./frequency-trainer/">Frequency Trainer</a>
         <a href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
         <a href="./sitemap.xml">Sitemap</a>
