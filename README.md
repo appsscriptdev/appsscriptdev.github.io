@@ -11,9 +11,7 @@ appsscriptdev.github.io/
 ├── DEPLOY_AND_SEO_GUIDE.md        # $0 GitHub Pages + Google Search Console launch checklist
 ├── README.md
 ├── frequency-trainer/
-│   ├── index.html                 # Marketing & Support page for Frequency Trainer (iOS/macOS)
-│   └── privacy/
-│       └── index.html             # App Store Review Privacy Policy ("Data Not Collected")
+│   └── index.html                 # Product page, Web Audio demo & macOS DMG download for Frequency Trainer
 ├── googlecb853542ddd6f852.html    # Google Search Console HTML verification file
 ├── index.html                     # Main portfolio + interactive PlugitLive rack demo
 ├── midi-auditor/
@@ -48,12 +46,6 @@ appsscriptdev.github.io/
 python3 -m http.server 8000
 # Open http://localhost:8000/
 ```
-
-## App Store Connect URLs for Frequency Trainer
-
-- **Marketing URL**: `https://appsscriptdev.github.io/frequency-trainer/`
-- **Support URL**: `https://appsscriptdev.github.io/frequency-trainer/#support`
-- **Privacy Policy URL**: `https://appsscriptdev.github.io/frequency-trainer/privacy/`
 
 ## Launch & Google Indexing
 

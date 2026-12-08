@@ -48,17 +48,17 @@ window.TYLER_PROJECTS = [
   {
     name: "Frequency Trainer",
     slug: "frequency-trainer",
-    version: "1.0",
-    platform: "iOS 17+ / iPadOS 17+ / macOS 14+",
+    version: "1.0.0",
+    platform: "macOS 14+ (Apple Silicon & Intel Universal)",
     license: "Open Source",
     price: "$0",
     tags: ["SwiftUI", "AVAudioEngine", "CoreAudio", "RBJ EQ", "Ear Training"],
     summary:
-      "iOS and macOS ear-training app for audio engineers: identify sine waves and pink-noise EQ boosts across a 25-pitch graded challenge with zero data collection.",
+      "macOS ear-training app for audio engineers: identify sine waves and pink-noise EQ boosts across a 25-pitch graded challenge. Free universal .dmg; optional iOS target buildable from source.",
     pageUrl: "/frequency-trainer/",
-    privacyUrl: "/frequency-trainer/privacy/",
-    supportUrl: "/frequency-trainer/#support",
     githubUrl: "https://github.com/appsscriptdev/FrequencyTrainer",
+    downloadUrl:
+      "https://github.com/appsscriptdev/FrequencyTrainer/releases/download/v1.0.0/FrequencyTrainer-1.0.0-macOS.dmg",
     cashtag: "$tylerneedsdollars",
     cashAppUrl: "https://cash.app/$tylerneedsdollars"
   }

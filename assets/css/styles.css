@@ -1396,7 +1396,7 @@ kbd {
 }
 
 /* ==========================================================================
-   Frequency Trainer App Hero, Interactive Web Audio Demo & Privacy Page
+   Frequency Trainer App Hero & Interactive Web Audio Demo
    ========================================================================== */
 
 .app-hero-lockup {
@@ -1413,19 +1413,6 @@ kbd {
   border: 1px solid var(--border);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
   flex-shrink: 0;
-}
-
-.btn-appstore {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: #0b1218;
-  font-weight: 700;
-}
-
-.btn-appstore:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0b1218;
 }
 
 .trainer-shell {
@@ -1592,35 +1579,6 @@ kbd {
   color: var(--red);
 }
 
-.policy-card {
-  background: var(--bg-strip);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-card);
-  display: grid;
-  gap: 22px;
-}
-
-.policy-section h2 {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.policy-section p,
-.policy-section ul {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-.policy-section ul {
-  margin-top: 8px;
-  padding-left: 20px;
-  display: grid;
-  gap: 6px;
-}
-
 /* ==========================================================================
    Toast Feedback
    ========================================================================== */
@@ -1651,8 +1609,7 @@ kbd {
 
 .feature-bullets code,
 .card code,
-.arch-card code,
-.policy-card code {
+.arch-card code {
   overflow-wrap: anywhere;
 }
 

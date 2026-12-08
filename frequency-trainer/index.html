@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frequency Trainer — Ear Training App for Audio Engineers (iOS &amp; macOS)</title>
-  <meta name="description" content="Train your ears to identify sine waves and pink-noise EQ boosts across 20 Hz–20 kHz. 25-pitch graded challenge for iPhone, iPad, and Mac with real-time AVAudioEngine DSP.">
+  <title>Frequency Trainer — macOS Ear Training App for Audio Engineers (.dmg)</title>
+  <meta name="description" content="Download Frequency Trainer v1.0.0 (.dmg) free for macOS 14+ (Apple Silicon &amp; Intel). Train your ears across 20 Hz–20 kHz with real-time AVAudioEngine synthesis, pink-noise EQ boosts, and live A/B bypass.">
   <meta name="author" content="Tyler (@appsscriptdev)">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#14171c">
@@ -17,17 +17,17 @@
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tyler (@appsscriptdev)">
-  <meta property="og:title" content="Frequency Trainer — Ear Training App for Audio Engineers (iOS &amp; macOS)">
-  <meta property="og:description" content="25-pitch graded sine &amp; pink-noise EQ ear training for iPhone, iPad, and Mac. Real-time AVAudioEngine synthesis, live A/B bypass, and zero data tracking.">
+  <meta property="og:title" content="Frequency Trainer — macOS Ear Training App for Audio Engineers (.dmg)">
+  <meta property="og:description" content="25-pitch graded sine &amp; pink-noise EQ ear training for macOS 14+ (Universal .dmg). Real-time AVAudioEngine synthesis, live A/B bypass, and zero tracking.">
   <meta property="og:url" content="https://appsscriptdev.github.io/frequency-trainer/">
   <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/frequency-trainer-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Frequency Trainer — Ear Training App for Audio Engineers on iOS and macOS">
+  <meta property="og:image:alt" content="Frequency Trainer v1.0.0 macOS Universal DMG Ear Training App for Audio Engineers">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Frequency Trainer — Ear Training App for iOS &amp; macOS">
-  <meta name="twitter:description" content="Identify sine and pink-noise EQ frequencies across 20 Hz–20 kHz with real-time DSP and S–F octave grading.">
+  <meta name="twitter:title" content="Frequency Trainer v1.0.0 — macOS Ear Training (.dmg)">
+  <meta name="twitter:description" content="Identify sine and pink-noise EQ frequencies across 20 Hz–20 kHz on macOS with real-time DSP and S–F octave grading.">
   <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/frequency-trainer-og.png">
 
   <!-- Fonts -->
@@ -47,9 +47,10 @@
         "name": "Frequency Trainer",
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Audio Engineering Ear Training",
-        "operatingSystem": "iOS 17.0+, iPadOS 17.0+, macOS 14.0+",
-        "softwareVersion": "1.0",
+        "operatingSystem": "macOS 14.0+",
+        "softwareVersion": "1.0.0",
         "url": "https://appsscriptdev.github.io/frequency-trainer/",
+        "downloadUrl": "https://github.com/appsscriptdev/FrequencyTrainer/releases/download/v1.0.0/FrequencyTrainer-1.0.0-macOS.dmg",
         "codeRepository": "https://github.com/appsscriptdev/FrequencyTrainer",
         "screenshot": "https://appsscriptdev.github.io/assets/img/frequency-trainer-og.png",
         "featureList": [
@@ -57,9 +58,9 @@
           "Live A/B EQ Bypass toggle and post-guess 3-way audition switcher",
           "25-pitch graded challenge scaling across Levels 1-10 (+10 dB to +2.0 dB micro boosts)",
           "Logarithmic octave scoring (S through F), cents delta, and 7-band breakdown",
-          "Automatic Internal Speaker Sub-Bass Guard via AVAudioSession / CoreAudio",
+          "Automatic Internal Mac Speaker Sub-Bass Guard via CoreAudio (< 85 Hz)",
           "Interactive 20 Hz - 20 kHz logarithmic spectrum analyzer with ISO octave anchors",
-          "100% on-device storage with zero data collection or tracking"
+          "Free universal macOS .dmg installer (Apple Silicon + Intel) plus open-source Xcode project"
         ],
         "author": {
           "@type": "Person",
@@ -95,18 +96,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What devices does Frequency Trainer support?",
+            "name": "What Macs does Frequency Trainer support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Frequency Trainer is a universal SwiftUI app supporting iPhone and iPad running iOS/iPadOS 17.0+ and Macs running macOS 14.0+."
+              "text": "Frequency Trainer v1.0.0 ships as a free universal macOS .dmg installer supporting both Apple Silicon and Intel Macs running macOS 14.0 Sonoma or newer."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Frequency Trainer collect any data or require a subscription?",
+            "name": "Is there an iOS or iPadOS download?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Frequency Trainer is free with zero subscriptions, zero ads, and zero tracking or collected personal data. All session history stays strictly on your device."
+              "text": "This website provides only the macOS .dmg installer—Frequency Trainer is not distributed on mobile app stores. However, the open-source Xcode project on GitHub includes an iOS/iPadOS target that you can compile and sideload yourself using Xcode 15+."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does macOS Gatekeeper ask for confirmation on first launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Frequency Trainer v1.0.0 is ad-hoc signed rather than notarized with a paid Apple Developer ID. Right-click FrequencyTrainer.app in Applications and choose Open, click Open Anyway under System Settings -> Privacy & Security, or run xattr -cr /Applications/FrequencyTrainer.app in Terminal."
             }
           },
           {
@@ -114,7 +123,7 @@
             "name": "How does the Automatic Internal Speaker Sub-Bass Guard work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Frequency Trainer detects built-in iPhone, iPad, and Mac speakers via AVAudioSession and CoreAudio and automatically filters out inaudible sub-bass pitches below 85-100 Hz. When headphones or studio monitors are connected, the full 20 Hz to 20 kHz range unlocks automatically."
+              "text": "Frequency Trainer detects built-in Mac speakers via CoreAudio and automatically filters out inaudible sub-bass pitches below 85 Hz. When headphones, studio monitors, or an external audio interface are connected, the full 20 Hz to 20 kHz range unlocks automatically."
             }
           },
           {
@@ -123,14 +132,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Sessions begin with pure sine waves at ISO octave centers and dynamically adapt across Levels 1-10 into band-pass pink noise, narrower Q factors, subtle +2.0 dB parametric EQ boosts, and continuous 1 Hz resolution. Each guess receives a logarithmic octave grade (S through F) alongside Hertz and cents error."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where can I get app support or report a bug?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Visit the Support section at appsscriptdev.github.io/frequency-trainer/#support or open an issue on GitHub at github.com/appsscriptdev/FrequencyTrainer/issues."
             }
           }
         ]
@@ -156,8 +157,8 @@
         <a class="nav-link" href="../midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
         <a class="nav-link" href="./" aria-current="page" id="nav-frequency-trainer">Frequency Trainer</a>
         <a class="nav-link" href="#try-demo" id="nav-try-demo">Try Demo</a>
-        <a class="nav-link" href="#support" id="nav-support">App Support</a>
-        <a class="nav-link" href="./privacy/" id="nav-privacy">Privacy</a>
+        <a class="nav-link" href="#install" id="nav-install">Download .dmg</a>
+        <a class="nav-link" href="#support" id="nav-support">Support</a>
       </nav>
 
       <div class="header-actions">
@@ -184,42 +185,40 @@
         <a class="nav-link" href="../midi-auditor/">MIDI Auditor</a>
         <a class="nav-link" href="#try-demo">Interactive Ear-Training Demo</a>
         <a class="nav-link" href="#features">DSP &amp; Challenge Features</a>
-        <a class="nav-link" href="#download-options">App Store &amp; Source</a>
-        <a class="nav-link" href="#support">App Support</a>
-        <a class="nav-link" href="./privacy/">Privacy Policy</a>
+        <a class="nav-link" href="#install">Download .dmg &amp; Source</a>
+        <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- App Store Marketing Hero -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">Home</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Frequency Trainer v1.0</span>
+          <span aria-current="page">Frequency Trainer v1.0.0</span>
         </nav>
 
         <div class="app-hero-lockup">
           <img class="app-icon-img" src="../assets/img/frequency-trainer-icon.png" alt="Frequency Trainer app icon showing EQ curve and spectrum bars" width="84" height="84">
           <div>
-            <p class="hero-kicker" style="margin-bottom: 4px;">SwiftUI • AVAudioEngine • iOS 17+ &amp; macOS 14+</p>
+            <p class="hero-kicker" style="margin-bottom: 4px;">SwiftUI • AVAudioEngine • macOS 14+ Universal</p>
             <p class="mono" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Ear Training for Live Sound, Mixing &amp; Mastering Engineers</p>
           </div>
         </div>
 
         <h1 class="hero-title">Frequency Trainer: Train your ears to pinpoint any EQ frequency.</h1>
         <p class="hero-subtitle">
-          A universal iPhone, iPad, and Mac ear-training studio built with real-time <code>AVAudioEngine</code> synthesis. Identify pure sine tones, band-pass pink noise, and subtle parametric EQ boosts across a 25-pitch adaptive challenge—with zero ads, zero subscriptions, and zero tracking.
+          A native macOS ear-training studio built with real-time <code>AVAudioEngine</code> synthesis. Identify pure sine tones, band-pass pink noise, and subtle parametric EQ boosts across a 25-pitch adaptive challenge—free universal <code>.dmg</code> for Apple Silicon &amp; Intel Macs with zero subscriptions and zero tracking.
         </p>
 
         <div class="hero-actions">
-          <!-- Once App Store Connect assigns an app URL, replace href with https://apps.apple.com/app/idXXXXXXXXX -->
-          <a class="btn btn-appstore" href="#download-options" id="app-store-cta">
-            App Store — iOS &amp; macOS (Free)
+          <a class="btn btn-primary" href="https://github.com/appsscriptdev/FrequencyTrainer/releases/download/v1.0.0/FrequencyTrainer-1.0.0-macOS.dmg" target="_blank" rel="noopener noreferrer" id="ft-download-dmg-btn">
+            Download FrequencyTrainer-1.0.0-macOS.dmg
           </a>
-          <a class="btn btn-primary" href="#try-demo" id="ft-hero-demo-btn">
+          <a class="btn" href="#try-demo" id="ft-hero-demo-btn">
             Try Live Web Demo
           </a>
           <a class="btn btn-ghost" href="https://github.com/appsscriptdev/FrequencyTrainer" target="_blank" rel="noopener noreferrer" id="ft-hero-github-btn">
@@ -229,20 +228,20 @@
 
         <div class="spec-strip">
           <div class="spec-cell">
-            <span class="spec-label">Platforms</span>
-            <span class="spec-value is-accent">iPhone, iPad &amp; Mac</span>
+            <span class="spec-label">Platform</span>
+            <span class="spec-value is-accent">macOS 14+ (Universal)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Installer</span>
+            <span class="spec-value">v1.0.0 (.dmg)</span>
           </div>
           <div class="spec-cell">
             <span class="spec-label">DSP Engine</span>
             <span class="spec-value">Real-Time AVAudioEngine</span>
           </div>
           <div class="spec-cell">
-            <span class="spec-label">Challenge</span>
-            <span class="spec-value">25-Pitch • Levels 1–10</span>
-          </div>
-          <div class="spec-cell">
-            <span class="spec-label">App Privacy</span>
-            <span class="spec-value is-green">Zero Data Collected</span>
+            <span class="spec-label">Price</span>
+            <span class="spec-value is-green">Free ($0) • Open Source</span>
           </div>
         </div>
       </div>
@@ -336,7 +335,7 @@
           </div>
 
           <div class="rack-footnote">
-            <span>Note: The full native iOS &amp; macOS app includes a 25-pitch graded session, Levels 1–10 micro-EQ scaling down to +2.0 dB, band-pass noise, and post-guess 3-way auditioning.</span>
+            <span>Note: The full native macOS app includes a 25-pitch graded session, Levels 1–10 micro-EQ scaling down to +2.0 dB, band-pass noise, and post-guess 3-way auditioning.</span>
             <span class="mono">Paul Kellet Pink Noise • Peaking EQ</span>
           </div>
         </div>
@@ -376,11 +375,11 @@
 
           <article class="arch-card">
             <div class="arch-card-head">
-              <h3>Automatic Internal Speaker Sub-Bass Guard</h3>
+              <h3>Automatic Mac Speaker Sub-Bass Guard</h3>
               <span class="arch-num">03</span>
             </div>
             <p>
-              Detects built-in iPhone, iPad, and Mac speakers via <code>AVAudioSession</code> / <code>CoreAudio</code> and filters out physically inaudible sub-bass targets (<code>&lt; 85–100 Hz</code>). Plug in headphones or studio monitors and the full <code>20 Hz – 20 kHz</code> range unlocks seamlessly.
+              Detects built-in MacBook and studio desktop speakers via <code>CoreAudio</code> and filters out physically inaudible sub-bass targets (<code>&lt; 85 Hz</code>). Connect headphones, studio monitors, or an external interface and the full <code>20 Hz – 20 kHz</code> range unlocks automatically.
             </p>
           </article>
 
@@ -430,41 +429,51 @@
       </div>
     </section>
 
-    <!-- App Store & Source Code -->
-    <section class="section" id="download-options">
+    <!-- macOS DMG Install & Source Code -->
+    <section class="section" id="install">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">Get Frequency Trainer</p>
-            <h2 class="section-title">Universal App Store Distribution &amp; Open Source</h2>
+            <p class="section-eyebrow">Install &amp; Build</p>
+            <h2 class="section-title">Download macOS .dmg Installer or Build from Source</h2>
           </div>
         </div>
 
         <div class="two-col-split">
           <article class="card">
-            <h3 class="card-title" style="font-size: 1.2rem;">1. Apple App Store (iOS 17+ / iPadOS 17+ / macOS 14+)</h3>
+            <h3 class="card-title" style="font-size: 1.2rem;">1. Pre-Built macOS Installer (.dmg)</h3>
             <p class="card-lead">
-              Every training mode, DSP synthesis engine, and 25-pitch graded challenge is 100% free with zero paywalls, zero subscriptions, and zero ads. Optional in-app Tip Jar items via Apple StoreKit (<em>Studio Coffee</em>, <em>XLR Cable</em>, <em>Golden Ears</em>) are purely voluntary support.
+              Download <code>FrequencyTrainer-1.0.0-macOS.dmg</code> (universal binary for Apple Silicon &amp; Intel Macs on macOS 14+) and drag <strong>FrequencyTrainer.app</strong> into <strong>Applications</strong>. Because v1.0.0 is ad-hoc signed rather than Apple Developer notarized, macOS Gatekeeper may ask for confirmation once:
             </p>
             <ul class="feature-bullets">
-              <li>Universal binary for iPhone, iPad, and Apple Silicon / Intel Mac</li>
-              <li>Built-in privacy manifest (<code>PrivacyInfo.xcprivacy</code>) with zero tracking</li>
-              <li>Read full privacy commitment on the <a href="./privacy/">Privacy Policy page</a></li>
+              <li>Right-click <code>FrequencyTrainer.app</code> → <strong>Open</strong> (or <em>System Settings → Privacy &amp; Security → Open Anyway</em>), <strong>or</strong></li>
+              <li>Run this command once in Terminal after copying to Applications:</li>
             </ul>
-            <div class="card-actions">
-              <a class="btn btn-appstore" href="./privacy/" id="ft-privacy-doc-btn">View App Privacy Policy</a>
-              <a class="btn" href="#support" id="ft-jump-support-btn">App Support Details</a>
+            <div class="code-block-wrap">
+              <div class="code-block-bar">
+                <span>Terminal • Clear Quarantine Flag</span>
+                <button type="button" class="rack-btn" data-copy-text="xattr -cr /Applications/FrequencyTrainer.app" data-copy-label="Copied command" id="copy-ft-xattr-btn">Copy</button>
+              </div>
+              <pre class="code-pre"><code>xattr -cr /Applications/FrequencyTrainer.app</code></pre>
+            </div>
+            <div class="card-actions" style="margin-top: 16px;">
+              <a class="btn btn-primary" href="https://github.com/appsscriptdev/FrequencyTrainer/releases/download/v1.0.0/FrequencyTrainer-1.0.0-macOS.dmg" target="_blank" rel="noopener noreferrer" id="ft-card-download-dmg-btn">
+                Download v1.0.0 (.dmg)
+              </a>
+              <a class="btn" href="https://github.com/appsscriptdev/FrequencyTrainer/releases" target="_blank" rel="noopener noreferrer" id="ft-all-releases-btn">
+                All GitHub Releases
+              </a>
             </div>
           </article>
 
           <article class="card">
-            <h3 class="card-title" style="font-size: 1.2rem;">2. Build from Source (Xcode 15+)</h3>
+            <h3 class="card-title" style="font-size: 1.2rem;">2. Build from Source (macOS or Optional iOS Target)</h3>
             <p class="card-lead">
-              Inspect the SwiftUI views, <code>AVAudioEngine</code> DSP, unit tests, and privacy manifest directly on GitHub:
+              This website provides only the macOS <code>.dmg</code> download—no mobile builds are hosted here. If you want to build Frequency Trainer yourself in Xcode 15+ (including its optional iOS/iPadOS target for sideloading onto your own iPhone or iPad), clone the repo:
             </p>
             <div class="code-block-wrap">
               <div class="code-block-bar">
-                <span>Clone &amp; Open in Xcode</span>
+                <span>Clone &amp; Open in Xcode 15+</span>
                 <button type="button" class="rack-btn" data-copy-text="git clone https://github.com/appsscriptdev/FrequencyTrainer.git && open FrequencyTrainer/FrequencyTrainer.xcodeproj" data-copy-label="Copied command" id="copy-ft-clone-btn">Copy</button>
               </div>
               <pre class="code-pre"><code>git clone \
@@ -488,23 +497,30 @@ open FrequencyTrainer/FrequencyTrainer.xcodeproj</code></pre>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>What devices does Frequency Trainer support?</summary>
+            <summary>What Macs does Frequency Trainer support?</summary>
             <div class="faq-answer">
-              Frequency Trainer is a universal SwiftUI app built for iPhone and iPad running iOS/iPadOS 17.0+ and Macs running macOS 14.0+.
+              Frequency Trainer v1.0.0 ships as a free universal <code>.dmg</code> installer supporting both Apple Silicon (<code>arm64</code>) and Intel (<code>x86_64</code>) Macs running macOS 14.0 Sonoma or newer.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Does Frequency Trainer collect any data or require a subscription?</summary>
+            <summary>Is there an iOS or iPadOS download?</summary>
             <div class="faq-answer">
-              No. Frequency Trainer is free with zero subscriptions, zero ads, and zero personal data collection or tracking. Your session history and stats stay strictly on your own device.
+              No. This website distributes only the pre-built macOS <code>.dmg</code> installer and Frequency Trainer is not published on mobile app stores. However, the open-source <a href="https://github.com/appsscriptdev/FrequencyTrainer" target="_blank" rel="noopener noreferrer">GitHub repository</a> includes an iOS/iPadOS target that you can compile yourself in Xcode 15+ and run on your own device.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does macOS Gatekeeper ask for confirmation on first launch?</summary>
+            <div class="faq-answer">
+              Frequency Trainer v1.0.0 builds are ad-hoc signed rather than notarized with a paid Apple Developer ID. Right-click <code>FrequencyTrainer.app</code> → <strong>Open</strong>, use <em>System Settings → Privacy &amp; Security → Open Anyway</em>, or run <code>xattr -cr /Applications/FrequencyTrainer.app</code> in Terminal.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>How does the Automatic Internal Speaker Sub-Bass Guard work?</summary>
             <div class="faq-answer">
-              Using <code>AVAudioSession</code> on iOS and <code>CoreAudio</code> on macOS, Frequency Trainer checks whether audio is playing through built-in speakers. When on internal speakers, sub-bass pitches below ~85–100 Hz are filtered out automatically so challenges stay fair; connecting headphones or monitors unlocks the full <code>20 Hz – 20 kHz</code> range.
+              Using <code>CoreAudio</code> on macOS, Frequency Trainer checks whether audio is playing through built-in Mac speakers. When on internal speakers, sub-bass pitches below ~85 Hz are filtered out automatically so challenges stay audible; connecting headphones or studio monitors unlocks the full <code>20 Hz – 20 kHz</code> range.
             </div>
           </details>
 
@@ -514,65 +530,19 @@ open FrequencyTrainer/FrequencyTrainer.xcodeproj</code></pre>
               Sessions begin with pure sine waves at ISO octave centers and dynamically scale across Levels 1–10 into band-pass pink noise, narrower Q factors, and subtle +2.0 dB parametric EQ boosts at continuous 1 Hz resolution. Every guess is scored from <code>S</code> to <code>F</code> using logarithmic octave accuracy alongside Hertz and cents error.
             </div>
           </details>
-
-          <details class="faq-item">
-            <summary>Where can I get app support or report a bug?</summary>
-            <div class="faq-answer">
-              See the <a href="#support">App Support section below</a> or open an issue directly on <a href="https://github.com/appsscriptdev/FrequencyTrainer/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
-            </div>
-          </details>
         </div>
       </div>
     </section>
 
-    <!-- App Store Support URL + Cash App Support -->
+    <!-- Support Section -->
     <section class="section" id="support">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">Official App Store Support</p>
-            <h2 class="section-title">App Support, Troubleshooting &amp; Developer Contact</h2>
-          </div>
-        </div>
-
-        <div class="two-col-split" style="margin-bottom: 24px;">
-          <article class="card">
-            <h3 class="card-title" style="font-size: 1.2rem;">Need Help with Frequency Trainer?</h3>
-            <p class="card-lead">
-              For bug reports, audio routing questions on iOS/macOS, or feature requests, open an issue on GitHub or check our troubleshooting notes:
-            </p>
-            <ul class="feature-bullets">
-              <li><strong>No sound on iPhone/iPad?</strong> Check that Silent Mode / ringer switch isn't muting playback or reconnect headphones.</li>
-              <li><strong>Sub-bass frequencies locked?</strong> Connect wired/Bluetooth headphones or an external audio interface so the Sub-Bass Guard unlocks <code>20–90 Hz</code>.</li>
-              <li><strong>App Store Privacy:</strong> Zero data leaves your device. Read our <a href="./privacy/">Privacy Policy</a>.</li>
-            </ul>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="https://github.com/appsscriptdev/FrequencyTrainer/issues" target="_blank" rel="noopener noreferrer" id="ft-support-issues-btn">Open Support / Bug Report on GitHub</a>
-              <a class="btn" href="./privacy/" id="ft-support-privacy-btn">Privacy Policy</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <h3 class="card-title" style="font-size: 1.2rem;">App Store Details &amp; System Requirements</h3>
-            <ul class="feature-bullets" style="margin-bottom: 0;">
-              <li><strong>App Name:</strong> Frequency Trainer (v1.0)</li>
-              <li><strong>Developer:</strong> Tyler (<code>@appsscriptdev</code>)</li>
-              <li><strong>Bundle Identifier:</strong> <code>com.soundengineer.FrequencyTrainer</code></li>
-              <li><strong>Compatibility:</strong> iOS 17.0+, iPadOS 17.0+, macOS 14.0+</li>
-              <li><strong>Pricing:</strong> Free ($0) • Optional StoreKit Tip Jar inside iOS/macOS app</li>
-              <li><strong>Marketing URL:</strong> <code>https://appsscriptdev.github.io/frequency-trainer/</code></li>
-              <li><strong>Support URL:</strong> <code>https://appsscriptdev.github.io/frequency-trainer/#support</code></li>
-              <li><strong>Privacy Policy URL:</strong> <code>https://appsscriptdev.github.io/frequency-trainer/privacy/</code></li>
-            </ul>
-          </article>
-        </div>
-
         <div class="support-card">
           <div>
-            <p class="section-eyebrow">Voluntary Open-Source Support</p>
-            <h2 class="section-title">Support Tyler’s Free Audio &amp; MIDI Projects</h2>
+            <p class="section-eyebrow">Support Open-Source Audio Tools</p>
+            <h2 class="section-title">Keep Frequency Trainer Free &amp; Fund Notarized Builds</h2>
             <p class="section-desc" style="margin-top: 10px;">
-              Built independently by Tyler (<span class="mono">@appsscriptdev</span>). Inside the iOS &amp; macOS app, voluntary tips use Apple In-App Purchase; on the web, you can also support all free macOS tools via Cash App (<code>$tylerneedsdollars</code>) to help fund ongoing development and Apple Developer Program costs.
+              Built and maintained independently by Tyler (<span class="mono">@appsscriptdev</span>). Tips via Cash App help keep Frequency Trainer, PlugitLive, and MIDI Auditor 100% free and go directly toward an Apple Developer ID for Gatekeeper-notarized Mac releases.
             </p>
             <div class="donate-actions">
               <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="ft-support-donate-btn">
@@ -604,12 +574,11 @@ open FrequencyTrainer/FrequencyTrainer.xcodeproj</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Frequency Trainer for iOS &amp; macOS.</span>
+      <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Frequency Trainer for macOS.</span>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="../">Home</a>
         <a href="../plugitlive/">PlugitLive</a>
         <a href="../midi-auditor/">MIDI Auditor</a>
-        <a href="./privacy/">Privacy Policy</a>
         <a href="https://github.com/appsscriptdev/FrequencyTrainer" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
         <a href="../sitemap.xml">Sitemap</a>
@@ -625,7 +594,7 @@ open FrequencyTrainer/FrequencyTrainer.xcodeproj</code></pre>
         <button type="button" class="modal-close" id="donate-modal-close" aria-label="Close donate dialog">&times;</button>
       </div>
       <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
-        Every tip goes directly toward free iOS/macOS audio &amp; MIDI tools and Apple Developer Program costs.
+        Every tip goes directly toward free macOS audio &amp; MIDI tools and future notarized releases.
       </p>
       <div class="modal-qr-center">
         <span class="cashtag-pill">$tylerneedsdollars</span>
@@ -633,19 +602,14 @@ open FrequencyTrainer/FrequencyTrainer.xcodeproj</code></pre>
           <img src="../assets/img/cashapp-qr.svg" alt="QR code for Cash App $tylerneedsdollars" width="176" height="176">
         </div>
       </div>
-      <div class="quick-amounts" style="justify-content: center; margin-bottom: 16px;">
-        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer" id="modal-tip-5">$5</a>
-        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer" id="modal-tip-10">$10</a>
-        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer" id="modal-tip-25">$25</a>
-      </div>
-      <div class="card-actions" style="justify-content: center;">
-        <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="modal-open-cashapp">Open Cash App</a>
-        <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="modal-copy-cashtag">Copy CashTag</button>
+      <div class="donate-actions" style="justify-content: center;">
+        <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Open Cash App ($tylerneedsdollars)</a>
+        <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars">Copy Cashtag</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/frequency-demo.js" defer></script>
