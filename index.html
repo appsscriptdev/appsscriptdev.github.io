@@ -135,6 +135,29 @@
           "priceCurrency": "USD"
         },
         "description": "Native macOS ear-training app for audio engineers: identify sine waves and pink-noise EQ boosts across a 25-pitch graded challenge with real-time AVAudioEngine synthesis."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/mac-media-center/#software",
+        "name": "Mac Media Center",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Personal Media Center",
+        "operatingSystem": "macOS 13.0+ (Apple Silicon & Intel)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://appsscriptdev.github.io/mac-media-center/",
+        "downloadUrl": "https://github.com/appsscriptdev/MacMediaCenter/releases/tag/v1.0.0",
+        "codeRepository": "https://github.com/appsscriptdev/MacMediaCenter",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/mac-media-center-og.png",
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Zero-backend native macOS fullscreen media center in C++20 and Metal with direct Google Drive streaming, Apple Silicon VideoToolbox decoding, TMDB metadata, and Bluetooth controller support."
       }
     ]
   }
@@ -157,6 +180,7 @@
         <a class="nav-link" href="./plugitlive/" id="nav-plugitlive">PlugitLive</a>
         <a class="nav-link" href="./midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
         <a class="nav-link" href="./frequency-trainer/" id="nav-frequency-trainer">Frequency Trainer</a>
+        <a class="nav-link" href="./mac-media-center/" id="nav-mac-media-center">Mac Media Center</a>
         <a class="nav-link" href="#support" id="nav-support">Support</a>
       </nav>
 
@@ -184,6 +208,7 @@
         <a class="nav-link" href="./plugitlive/">PlugitLive Documentation &amp; Download</a>
         <a class="nav-link" href="./midi-auditor/">MIDI Auditor Documentation &amp; Install</a>
         <a class="nav-link" href="./frequency-trainer/">Frequency Trainer (macOS .dmg)</a>
+        <a class="nav-link" href="./mac-media-center/">Mac Media Center (C++20 / Metal)</a>
         <a class="nav-link" href="#architecture">Engineering Architecture</a>
         <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
         <a class="nav-link" href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub (@appsscriptdev)</a>
@@ -535,6 +560,32 @@
               <a class="btn btn-ghost" href="https://github.com/appsscriptdev/FrequencyTrainer" target="_blank" rel="noopener noreferrer" id="project-ft-github">View Source on GitHub</a>
             </div>
           </article>
+
+          <article class="card">
+            <div class="project-meta-row">
+              <div class="tag-list">
+                <span class="tag tag-accent">v1.0.0</span>
+                <span class="tag tag-green">MIT Open Source</span>
+                <span class="tag">macOS 13+</span>
+              </div>
+              <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">C++20 • Metal • VideoToolbox</span>
+            </div>
+            <h3 class="card-title">Mac Media Center — Zero-Backend Google Drive Cinema</h3>
+            <p class="card-lead">
+              Native macOS fullscreen 10-foot media center that streams your personal Google Drive library directly via <code>libmpv</code> with Apple Silicon VideoToolbox hardware decoding—no backend server required.
+            </p>
+            <ul class="feature-bullets">
+              <li><strong>Cinematic Metal &amp; Dear ImGui UI:</strong> Fullscreen hero billboard, horizontal swimlanes, season/episode selector, and auto-hiding player HUD.</li>
+              <li><strong>Automated PKCE Setup &amp; AES-256 Vault:</strong> 1-click <code>client_secret.json</code> import, local encrypted credential storage, and Google Drive folder picker.</li>
+              <li><strong>Recursive SQLite + TMDB Metadata:</strong> Indexes nested folders, pairs external subtitles, and caches posters &amp; widescreen backdrops locally.</li>
+              <li><strong>Bluetooth Controller Support:</strong> Full SDL2 HIDAPI navigation &amp; playback for Xbox, Nintendo Switch Pro / Joy-Con, and PlayStation controllers.</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./mac-media-center/" id="project-mmc-page">Full Product Page &amp; Guide</a>
+              <a class="btn" href="https://github.com/appsscriptdev/MacMediaCenter/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" id="project-mmc-release">Release v1.0.0</a>
+              <a class="btn btn-ghost" href="https://github.com/appsscriptdev/MacMediaCenter" target="_blank" rel="noopener noreferrer" id="project-mmc-github">View Source on GitHub</a>
+            </div>
+          </article>
         </div>
 
         <aside class="project-banner-more">
@@ -653,6 +704,7 @@
         <a href="./plugitlive/">PlugitLive</a>
         <a href="./midi-auditor/">MIDI Auditor</a>
         <a href="./frequency-trainer/">Frequency Trainer</a>
+        <a href="./mac-media-center/">Mac Media Center</a>
         <a href="https://github.com/appsscriptdev" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
         <a href="./sitemap.xml">Sitemap</a>

@@ -61,5 +61,22 @@ window.TYLER_PROJECTS = [
       "https://github.com/appsscriptdev/FrequencyTrainer/releases/download/v1.0.0/FrequencyTrainer-1.0.0-macOS.dmg",
     cashtag: "$tylerneedsdollars",
     cashAppUrl: "https://cash.app/$tylerneedsdollars"
+  },
+  {
+    name: "Mac Media Center",
+    slug: "mac-media-center",
+    version: "1.0.0",
+    platform: "macOS 13+ (Apple Silicon & Intel)",
+    license: "MIT",
+    price: "$0",
+    tags: ["C++20", "Metal", "VideoToolbox", "libmpv", "Google Drive", "SQLite"],
+    summary:
+      "Zero-backend native macOS fullscreen media center with direct Google Drive streaming, Apple Silicon VideoToolbox decoding, TMDB metadata, encrypted local credential vault, and Bluetooth controller support.",
+    pageUrl: "/mac-media-center/",
+    githubUrl: "https://github.com/appsscriptdev/MacMediaCenter",
+    downloadUrl:
+      "https://github.com/appsscriptdev/MacMediaCenter/releases/tag/v1.0.0",
+    cashtag: "$tylerneedsdollars",
+    cashAppUrl: "https://cash.app/$tylerneedsdollars"
   }
 ];
