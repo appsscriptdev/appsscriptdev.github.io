@@ -78,5 +78,22 @@ window.TYLER_PROJECTS = [
       "https://github.com/appsscriptdev/MacMediaCenter/releases/tag/v1.0.0",
     cashtag: "$tylerneedsdollars",
     cashAppUrl: "https://cash.app/$tylerneedsdollars"
+  },
+  {
+    name: "AddATube",
+    slug: "addatube",
+    version: "1.0.0",
+    platform: "macOS 13+ (Apple Silicon ARM64)",
+    license: "MIT",
+    price: "$0",
+    tags: ["C++20", "JUCE 8", "AU / VST3", "Vacuum Tube DSP", "Circuit Sim"],
+    summary:
+      "Single-tube virtual vacuum tube circuit AU/VST3 plugin for macOS featuring 24 rare & classic tubes, zero artificial EQ, saturation-reactive glow, and a hidden Circuit Lab.",
+    pageUrl: "/addatube/",
+    githubUrl: "https://github.com/appsscriptdev/AddATube",
+    downloadUrl:
+      "https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg",
+    cashtag: "$tylerneedsdollars",
+    cashAppUrl: "https://cash.app/$tylerneedsdollars"
   }
 ];

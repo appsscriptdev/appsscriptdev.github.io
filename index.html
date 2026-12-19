@@ -158,6 +158,29 @@
           "priceCurrency": "USD"
         },
         "description": "Zero-backend native macOS fullscreen media center in C++20 and Metal with direct Google Drive streaming, Apple Silicon VideoToolbox decoding, TMDB metadata, and Bluetooth controller support."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/addatube/#software",
+        "name": "AddATube",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "AU / VST3 Vacuum Tube Saturation Plugin",
+        "operatingSystem": "macOS 13.0+ (Apple Silicon ARM64)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://appsscriptdev.github.io/addatube/",
+        "downloadUrl": "https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg",
+        "codeRepository": "https://github.com/appsscriptdev/AddATube",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/addatube-og.png",
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Single-tube virtual vacuum tube circuit AU/VST3 plugin for macOS featuring 24 rare & classic tubes, zero artificial EQ, saturation-reactive glow, and a hidden Circuit Lab."
       }
     ]
   }
@@ -178,6 +201,7 @@
         <a class="nav-link" href="#live-demo" id="nav-rack-demo">Rack Demo</a>
         <a class="nav-link" href="#projects" id="nav-projects">Projects</a>
         <a class="nav-link" href="./plugitlive/" id="nav-plugitlive">PlugitLive</a>
+        <a class="nav-link" href="./addatube/" id="nav-addatube">AddATube</a>
         <a class="nav-link" href="./midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
         <a class="nav-link" href="./frequency-trainer/" id="nav-frequency-trainer">Frequency Trainer</a>
         <a class="nav-link" href="./mac-media-center/" id="nav-mac-media-center">Mac Media Center</a>
@@ -206,6 +230,7 @@
         <a class="nav-link" href="#live-demo">Interactive Rack Demo</a>
         <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link" href="./plugitlive/">PlugitLive Documentation &amp; Download</a>
+        <a class="nav-link" href="./addatube/">AddATube (24-Tube AU/VST3 Plugin)</a>
         <a class="nav-link" href="./midi-auditor/">MIDI Auditor Documentation &amp; Install</a>
         <a class="nav-link" href="./frequency-trainer/">Frequency Trainer (macOS .dmg)</a>
         <a class="nav-link" href="./mac-media-center/">Mac Media Center (C++20 / Metal)</a>
@@ -486,6 +511,32 @@
           <article class="card">
             <div class="project-meta-row">
               <div class="tag-list">
+                <span class="tag tag-accent">v1.0.0</span>
+                <span class="tag tag-green">MIT Open Source</span>
+                <span class="tag">AU / VST3 / App</span>
+              </div>
+              <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">C++20 • JUCE 8 • Physical DSP</span>
+            </div>
+            <h3 class="card-title">AddATube — 24 Virtual Vacuum Tubes (Zero Artificial EQ)</h3>
+            <p class="card-lead">
+              Single-tube virtual circuit AU/VST3 plugin (a play on <em>“Attitude”</em>): pick from 24 rare &amp; classic tubes, dial Input/Output gain, and watch the filament glow brighter as audio saturates against pure black.
+            </p>
+            <ul class="feature-bullets">
+              <li><strong>24 Rare &amp; Classic Tubes:</strong> <code>EF86</code>, <code>5879</code>, <code>6SJ7</code>, <code>6111</code>, <code>6021</code>, <code>6112</code>, <code>6N16B-V</code>, <code>6948</code>, <code>6SN7</code>, <code>6SL7</code>, <code>12DW7</code>, <code>5881</code>, <code>6AU6</code>, <code>6267</code>, <code>6BA6</code>, <code>5718</code>, <code>5963</code>, <code>6AL5</code>, <code>6BN6</code>, <code>12AU7</code>, <code>12AX7</code>, <code>6V6</code>, <code>EL34</code>, <code>EL84</code>.</li>
+              <li><strong>Zero Artificial EQ:</strong> Flat within <code>±0.28 dB</code> (20 Hz–10 kHz); only physical Miller capacitance, plate capacitance, and grid-conduction coupling dynamics.</li>
+              <li><strong>Hidden Circuit Lab (<code>LAB</code>):</strong> Tweak <code>Plate (B+)</code>, <code>Pentode / Ultralinear / Triode</code>, <code>Bias Trim</code>, <code>PSU Sag</code>, <code>Heater</code>, <code>Iron Drive</code>, and <code>6BN6 Quad Bias</code>.</li>
+              <li><strong>Ready-to-Install macOS DMG:</strong> Includes Audio Unit, VST3, and Standalone app with <code>2x/4x/8x</code> polyphase IIR oversampling.</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./addatube/" id="project-addatube-page">Full Product Page &amp; Demo</a>
+              <a class="btn" href="https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg" target="_blank" rel="noopener noreferrer" id="project-addatube-dmg">Download v1.0.0 (.dmg)</a>
+              <a class="btn btn-ghost" href="https://github.com/appsscriptdev/AddATube" target="_blank" rel="noopener noreferrer" id="project-addatube-github">View Source on GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="project-meta-row">
+              <div class="tag-list">
                 <span class="tag tag-accent">v0.2.0</span>
                 <span class="tag tag-green">Free &amp; Open Source</span>
                 <span class="tag">macOS Apple Silicon</span>
@@ -702,6 +753,7 @@
       <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Built with zero trackers and zero ad scripts.</span>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="./plugitlive/">PlugitLive</a>
+        <a href="./addatube/">AddATube</a>
         <a href="./midi-auditor/">MIDI Auditor</a>
         <a href="./frequency-trainer/">Frequency Trainer</a>
         <a href="./mac-media-center/">Mac Media Center</a>

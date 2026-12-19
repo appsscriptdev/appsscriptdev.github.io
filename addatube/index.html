@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AddATube — 24 Virtual Vacuum Tubes, Zero Artificial EQ (AU / VST3)</title>
+  <meta name="description" content="Free, open-source macOS AU/VST3 plugin virtualizing 24 rare and classic vacuum tubes with zero artificial EQ, saturation-reactive tube glow, and a hidden Circuit Lab.">
+  <meta name="author" content="Tyler (@appsscriptdev)">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14171c">
+
+  <link rel="canonical" href="https://appsscriptdev.github.io/addatube/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/addatube-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tyler (@appsscriptdev)">
+  <meta property="og:title" content="AddATube — 24 Virtual Vacuum Tubes, Zero Artificial EQ (AU / VST3)">
+  <meta property="og:description" content="Virtualize a single-tube analog circuit for EF86, 5881, 6N16B-V, 6AL5, 6BN6, 12DW7, EL34, and 17 more tubes. Saturation-reactive glow + hidden Circuit Lab.">
+  <meta property="og:url" content="https://appsscriptdev.github.io/addatube/">
+  <meta property="og:image" content="https://appsscriptdev.github.io/assets/img/addatube-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AddATube v1.0.0 — 24 Virtual Vacuum Tubes AU/VST3 Plugin">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AddATube — 24 Virtual Vacuum Tubes, Zero Artificial EQ (AU / VST3)">
+  <meta name="twitter:description" content="Single-tube virtual circuit AU/VST3 plugin for macOS: 24 rare &amp; classic tubes, saturation-reactive glow, and hidden Circuit Lab.">
+  <meta name="twitter:image" content="https://appsscriptdev.github.io/assets/img/addatube-og.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://appsscriptdev.github.io/addatube/#software",
+        "name": "AddATube",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "AU / VST3 Vacuum Tube Saturation Plugin",
+        "operatingSystem": "macOS 13.0+ (Apple Silicon ARM64)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://appsscriptdev.github.io/addatube/",
+        "downloadUrl": "https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg",
+        "codeRepository": "https://github.com/appsscriptdev/AddATube",
+        "screenshot": "https://appsscriptdev.github.io/assets/img/addatube-og.png",
+        "featureList": [
+          "24 distinct vacuum tubes including EF86, 5879, 6SJ7, 6111, 6021, 6112, 6N16B-V, 6948, 6SN7, 6SL7, 12DW7, 5881, 6AU6, 6267, 6BA6, 5718, 5963, 6AL5, 6BN6, 12AU7, 12AX7, 6V6, EL34, EL84",
+          "Zero artificial EQ: flat within ±0.28 dB (20 Hz – 10 kHz) with physical Miller & plate capacitance",
+          "Photorealistic tube renderer that glows warm amber at idle and brightens organically under saturation",
+          "Expandable hidden Circuit Lab: Plate Voltage (B+), Topology (Pentode/Ultralinear/Triode), Bias Trim, Load, Cathode Bypass, PSU Sag, Heater, Iron Drive, Quad Bias, 2x/4x/8x Oversampling",
+          "AU, VST3, and Standalone macOS formats with automated .dmg installer"
+        ],
+        "author": {
+          "@id": "https://appsscriptdev.github.io/#tyler"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://appsscriptdev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AddATube",
+            "item": "https://appsscriptdev.github.io/addatube/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does AddATube add any artificial EQ curve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AddATube has zero tone stack or baked-in EQ. Small-signal response from 20 Hz to 10 kHz measures flat within ±0.28 dB across all 24 tubes; the only frequency shaping comes from physical Miller capacitance, plate capacitance, and grid-conduction coupling-cap dynamics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What plugin formats are included in AddATube-Installer.dmg?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The installer .pkg includes the macOS Audio Unit (AddATube.component), VST3 (AddATube.vst3), and Standalone app (AddATube.app) for Apple Silicon Macs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I tweak plate voltage and triode/pentode strapping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click the subtle LAB button in the top-right corner to expand the Circuit Lab panel, where you can adjust Plate (B+), Topology (Pentode / Ultralinear / Triode-Strapped), Bias Trim, Load (RL), Cathode Bypass, PSU Sag, Heater, Iron Drive, 6BN6 Quad Bias, and 2x/4x/8x oversampling."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" id="nav-brand-home">
+        <img class="brand-mark" src="../assets/img/favicon.svg" alt="" width="30" height="30">
+        <span>Tyler</span>
+        <span class="brand-handle">@appsscriptdev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../" id="nav-home">Home</a>
+        <a class="nav-link" href="./" aria-current="page" id="nav-addatube">AddATube</a>
+        <a class="nav-link" href="../plugitlive/" id="nav-plugitlive">PlugitLive</a>
+        <a class="nav-link" href="../midi-auditor/" id="nav-midi-auditor">MIDI Auditor</a>
+        <a class="nav-link" href="../frequency-trainer/" id="nav-frequency-trainer">Frequency Trainer</a>
+        <a class="nav-link" href="../mac-media-center/" id="nav-mac-media-center">Mac Media Center</a>
+        <a class="nav-link" href="#tubes" id="nav-tubes">24 Tubes</a>
+        <a class="nav-link" href="#install" id="nav-install">Install</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost btn-desktop-only" href="https://github.com/appsscriptdev/AddATube" target="_blank" rel="noopener noreferrer" id="nav-github-link">
+          GitHub Repo
+        </a>
+        <button type="button" class="btn btn-sm btn-cashapp" data-open-donate-modal id="nav-donate-btn">
+          Donate $tylerneedsdollars
+        </button>
+        <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav-drawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link" href="../">Home (@appsscriptdev)</a>
+        <a class="nav-link" href="../plugitlive/">PlugitLive</a>
+        <a class="nav-link" href="../midi-auditor/">MIDI Auditor</a>
+        <a class="nav-link" href="../frequency-trainer/">Frequency Trainer</a>
+        <a class="nav-link" href="../mac-media-center/">Mac Media Center</a>
+        <a class="nav-link" href="#glow-preview">Interactive Glow Preview</a>
+        <a class="nav-link" href="#tubes">All 24 Vacuum Tubes</a>
+        <a class="nav-link" href="#install">Install &amp; Build</a>
+        <a class="nav-link" href="#support">Donate ($tylerneedsdollars)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Product Hero -->
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">AddATube v1.0.0</span>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px;">
+          <img src="../assets/img/addatube-icon.svg" alt="AddATube icon" width="84" height="84" style="border-radius: 18px; flex-shrink: 0;">
+          <div>
+            <p class="hero-kicker" style="margin-bottom: 6px;">macOS AU / VST3 / Standalone • C++20 &amp; JUCE 8</p>
+            <h1 class="hero-title" style="margin: 0;">AddATube: Give your audio real vacuum tube attitude.</h1>
+          </div>
+        </div>
+
+        <p class="hero-subtitle">
+          A purist single-tube saturation plugin virtualizing <strong>24 rare &amp; classic vacuum tubes</strong>—just a socket, transformer iron, and the exact circuit components needed to get audio in and out. Zero artificial EQ, real-time saturation-reactive tube glow on pure black, and a hidden <strong>Circuit Lab</strong> for deep hardware tweaking.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg" target="_blank" rel="noopener noreferrer" id="addatube-download-btn">
+            Download Installer v1.0.0 (.dmg)
+          </a>
+          <a class="btn" href="https://github.com/appsscriptdev/AddATube" target="_blank" rel="noopener noreferrer" id="addatube-source-btn">
+            View Source on GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="addatube-tip-btn">
+            Tip $tylerneedsdollars
+          </a>
+        </div>
+
+        <div class="spec-strip">
+          <div class="spec-cell">
+            <span class="spec-label">Tube Roster</span>
+            <span class="spec-value is-accent">24 Physical Models</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Coloration</span>
+            <span class="spec-value">Zero Artificial EQ (±0.28 dB)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Oversampling</span>
+            <span class="spec-value">2x / 4x / 8x Polyphase IIR</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-label">Formats &amp; License</span>
+            <span class="spec-value is-green">AU + VST3 + App • MIT $0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Glow & Circuit Lab Showcase -->
+    <section class="section" id="glow-preview">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Visual &amp; Circuit Showcase</p>
+            <h2 class="section-title">One Tube. Pure Black. Saturation-Reactive Glow.</h2>
+            <p class="section-desc">
+              Drag the drive preview slider below to see how the rendered <strong>EF86</strong> filament warms from idle into molten amber-gold as audio saturates—and inspect the expandable <strong>Circuit Lab</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start;">
+          <article class="card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="mono" style="font-size: 0.85rem; color: var(--text-muted);">COMPACT FRONT FACE (EF86)</span>
+              <span class="tag tag-accent" id="glow-state-badge">Idle (On)</span>
+            </div>
+
+            <div style="position: relative; width: 100%; max-width: 340px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid #1e2128; background: #000;">
+              <img src="../assets/img/addatube-idle.png" alt="AddATube EF86 Idle" style="display: block; width: 100%; height: auto;">
+              <img id="addatube-sat-overlay" src="../assets/img/addatube-sat.png" alt="AddATube EF86 Saturating" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.08s linear;">
+            </div>
+
+            <div style="margin-top: 16px;">
+              <label for="drive-preview-slider" style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+                <span>Preview Saturation Glow</span>
+                <span class="mono" id="drive-preview-readout">0%</span>
+              </label>
+              <input id="drive-preview-slider" type="range" min="0" max="100" value="0" style="width: 100%; accent-color: #ff922b;">
+            </div>
+          </article>
+
+          <article class="card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="mono" style="font-size: 0.85rem; color: var(--text-muted);">EXPANDED CIRCUIT LAB (12DW7)</span>
+              <span class="tag tag-green">Click LAB to Reveal</span>
+            </div>
+            <div style="border-radius: 12px; overflow: hidden; border: 1px solid #1e2128; background: #000;">
+              <img src="../assets/img/addatube-lab.png" alt="AddATube Expanded Circuit Lab on 12DW7" style="display: block; width: 100%; height: auto;">
+            </div>
+            <p style="margin-top: 14px; color: var(--text-muted); font-size: 0.92rem;">
+              Every tube boots into its tuned optimal circuit setup. Open <strong>LAB</strong> to sweep <strong>Plate Voltage (24–450 V)</strong>, flip <strong>Pentode / Ultralinear / Triode-Strapped</strong>, starve the <strong>Heater</strong>, push <strong>Transformer Iron</strong>, or watch the live computed <strong>Transfer Curve</strong> and DC operating point (<code>Vp</code>, <code>Ip</code>, <code>Vg</code>, <code>Av</code>).
+            </p>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top: 24px; padding: 18px; background: #000; border-color: #1e2128;">
+          <img src="../assets/img/addatube-tubes-strip.png" alt="AddATube EF86, 6N16B-V, 5881, 6AL5, EL34, and 12DW7 tubes" style="display: block; width: 100%; height: auto; border-radius: 8px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architecture -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Architecture &amp; Physics</p>
+            <h2 class="section-title">Virtualizing the Tube Socket, Not an EQ Curve</h2>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Zero Artificial EQ</h3>
+              <span class="arch-num">01</span>
+            </div>
+            <p>
+              No tone stacks, tilt filters, or hidden high-pass shelving. Measured across all 24 tubes, small-signal response from 20 Hz to 10 kHz is flat within <strong>±0.28 dB</strong>—only physical Miller capacitance, plate capacitance, and grid-conduction coupling-cap blocking shape your transients.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Implicit Newton-Raphson Solver</h3>
+              <span class="arch-num">02</span>
+            </div>
+            <p>
+              Solves exact quiescent DC operating points via monotonic 34-step bisection, then tracks plate current, cathode degeneration, screen-grid sag, and PSU droop per sample at 2x, 4x, or 8x polyphase IIR oversampling.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Faraday-Flux Transformer Iron</h3>
+              <span class="arch-num">03</span>
+            </div>
+            <p>
+              Integrates magnetic flux below the audio band (4 Hz bleed) with asymmetric core hysteresis so low frequencies saturate the iron first—or click <strong>Bypass Iron</strong> for pure transformerless valve character.
+            </p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Rare &amp; Weird Tube Topologies</h3>
+              <span class="arch-num">04</span>
+            </div>
+            <p>
+              Go beyond 12AX7/12AU7: explore the <strong>6AL5</strong> Child-Langmuir thermionic diode, the <strong>6BN6</strong> FM quadrature gated-beam limiter, the <strong>6BA6</strong> exponential vari-mu pentode, and Soviet/US wire-lead subminiatures.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 24-Tube Roster -->
+    <section class="section" id="tubes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Complete Tube Library</p>
+            <h2 class="section-title">All 24 Emulated Vacuum Tubes</h2>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Audio &amp; Vari-Mu Pentodes</h3>
+              <span class="arch-num">6 TUBES</span>
+            </div>
+            <ul class="feature-bullets">
+              <li><strong>EF86</strong> — Noval perforated-mesh audio pentode; rich 2nd/3rd bloom &amp; screen sag.</li>
+              <li><strong>5879</strong> — American noval sharp-cutoff pentode; punchier midrange grit.</li>
+              <li><strong>6SJ7</strong> — Octal GT broadcast pentode; thick, woody low-mid weight.</li>
+              <li><strong>6AU6</strong> — 7-pin sharp pentode; crisp harmonic edge &amp; snappy compression.</li>
+              <li><strong>6267</strong> — Industrial solid-shield EF86 variant; higher headroom &amp; glassy sheen.</li>
+              <li><strong>6BA6</strong> — Remote-cutoff vari-mu pentode; smooth, swooping asymmetric compression.</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Subminiature Wire-Lead Triodes</h3>
+              <span class="arch-num">6 TUBES</span>
+            </div>
+            <ul class="feature-bullets">
+              <li><strong>6111</strong> — Mil-spec medium-mu (<code>μ=20</code>) subminiature; tight, fast transient warmth.</li>
+              <li><strong>6021</strong> — Hi-rel <code>μ=35</code> subminiature sitting between 12AU7 and 12AX7.</li>
+              <li><strong>6112</strong> — High-mu (<code>μ=70</code>) subminiature; singing low-B+ asymmetric breakup.</li>
+              <li><strong>6N16B-V</strong> — Soviet aerospace subminiature with top exhaust pip; chewy midrange density.</li>
+              <li><strong>6948</strong> — Starved-current (<code>~0.3 mA</code>) subminiature; wooly lo-fi bloom &amp; sag.</li>
+              <li><strong>5718</strong> — UHF single triode with ultra-low capacitance; fast, open transient snap.</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Octal &amp; Noval Dual Triodes</h3>
+              <span class="arch-num">6 TUBES</span>
+            </div>
+            <ul class="feature-bullets">
+              <li><strong>6SN7</strong> — Large-bottle octal medium-mu triode; wide headroom &amp; velvety 2nd harmonic.</li>
+              <li><strong>6SL7</strong> — Octal high-mu (<code>μ=70</code>) triode; creamy vintage tweed breakup.</li>
+              <li><strong>12DW7</strong> — Dissimilar dual triode (<code>ECC832</code>): cascades <code>12AX7 → 12AU7</code> inside one bottle.</li>
+              <li><strong>5963</strong> — 1950s mainframe pulse-switching triode; firmer, sharper cutoff knee.</li>
+              <li><strong>12AU7</strong> — Studio workhorse (<code>ECC82</code>); open headroom &amp; round even-order warmth.</li>
+              <li><strong>12AX7</strong> — Iconic preamp triode (<code>ECC83</code>); singing sustain &amp; Miller roll-off.</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Power Valves &amp; Specialty Tubes</h3>
+              <span class="arch-num">6 TUBES</span>
+            </div>
+            <ul class="feature-bullets">
+              <li><strong>5881</strong> — Shouldered coin-base beam power tetrode on output iron; bold punch &amp; beam knee.</li>
+              <li><strong>6V6</strong> — Single-ended Class-A <code>6V6GT</code>; sweet tweed breakup &amp; iron bloom.</li>
+              <li><strong>EL34</strong> — True power pentode; rounded suppressor knee &amp; aggressive upper-mid crunch.</li>
+              <li><strong>EL84</strong> — Tall noval Class-A chime valve; early, sparkly harmonic complexity.</li>
+              <li><strong>6AL5</strong> — Dual thermionic diode; Child-Langmuir <code>V^(3/2)</code> clipping &amp; half-wave grit.</li>
+              <li><strong>6BN6</strong> — Gated-beam limiter; steep S-curve limiting with live <code>Quad Bias</code> sputter.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Build -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Quick Start</p>
+            <h2 class="section-title">Install DMG or Build from Source</h2>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>macOS Installer (.dmg)</h3>
+              <span class="arch-num">READY</span>
+            </div>
+            <p>
+              Download <a href="https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg" target="_blank" rel="noopener noreferrer">AddATube-Installer.dmg</a>, open it, and double-click <code>Install AddATube.pkg</code> to install AU, VST3, and Standalone App.
+            </p>
+            <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.88rem;">
+              Unsigned open-source tip: if macOS Gatekeeper prompts, right-click <code>Install AddATube.pkg</code> → <strong>Open</strong>, or clear quarantine:
+            </p>
+            <pre style="margin-top: 8px; padding: 10px 12px; background: #0c0d10; border: 1px solid #22252e; border-radius: 8px; overflow-x: auto;"><code>xattr -cr ~/Downloads/AddATube-Installer.dmg</code></pre>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Build from Source (CMake + Ninja)</h3>
+              <span class="arch-num">C++20</span>
+            </div>
+            <p>
+              JUCE <code>8.0.18-security</code> is fetched automatically. Every build installs locally and packages <code>dist/AddATube-Installer.dmg</code>:
+            </p>
+            <pre style="margin-top: 10px; padding: 10px 12px; background: #0c0d10; border: 1px solid #22252e; border-radius: 8px; overflow-x: auto;"><code>git clone https://github.com/appsscriptdev/AddATube.git
+cd AddATube
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j 8</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support-box">
+          <div>
+            <p class="section-eyebrow">100% Free &amp; Open Source</p>
+            <h2 class="section-title" style="margin-bottom: 10px;">Support AddATube on Cash App</h2>
+            <p style="margin: 0; color: var(--text-muted); max-width: 560px;">
+              AddATube is completely free and MIT-licensed—no subscriptions, no iLok, no artificial EQ tricks. If it adds attitude to your tracks, consider tossing a tip on Cash App to support ongoing audio DSP tools and Apple Developer notarization.
+            </p>
+
+            <div class="donate-actions">
+              <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer" id="support-donate-btn">
+                Donate via Cash App ($tylerneedsdollars)
+              </a>
+              <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars" id="support-copy-cashtag-btn">
+                Copy $tylerneedsdollars
+              </button>
+            </div>
+          </div>
+
+          <div class="qr-panel">
+            <span class="cashtag-pill">$tylerneedsdollars</span>
+            <div class="qr-frame">
+              <img src="../assets/img/cashapp-qr.svg" alt="Scan to tip $tylerneedsdollars on Cash App" width="176" height="176">
+            </div>
+            <span class="qr-caption">Scan with iPhone Camera or Cash App<br><code>cash.app/$tylerneedsdollars</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Tyler (<span class="mono">@appsscriptdev</span>). Built with zero trackers and zero ad scripts.</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../">Home</a>
+        <a href="./">AddATube</a>
+        <a href="../plugitlive/">PlugitLive</a>
+        <a href="../midi-auditor/">MIDI Auditor</a>
+        <a href="../frequency-trainer/">Frequency Trainer</a>
+        <a href="../mac-media-center/">Mac Media Center</a>
+        <a href="https://github.com/appsscriptdev/AddATube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Cash App ($tylerneedsdollars)</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Donate Modal -->
+  <div class="modal-backdrop" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="donate-modal-title">Support Tyler on Cash App</h2>
+        <button type="button" class="modal-close" id="donate-modal-close" aria-label="Close donate dialog">&times;</button>
+      </div>
+      <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+        Every tip goes directly toward free Apple Silicon audio software and Apple Developer notarization.
+      </p>
+      <div class="modal-qr-center">
+        <span class="cashtag-pill">$tylerneedsdollars</span>
+        <div class="qr-frame">
+          <img src="../assets/img/cashapp-qr.svg" alt="QR code for Cash App $tylerneedsdollars" width="176" height="176">
+        </div>
+      </div>
+      <div class="quick-amounts" style="justify-content: center; margin-bottom: 16px;">
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/5" target="_blank" rel="noopener noreferrer">$5</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/10" target="_blank" rel="noopener noreferrer">$10</a>
+        <a class="btn btn-sm" href="https://cash.app/$tylerneedsdollars/25" target="_blank" rel="noopener noreferrer">$25</a>
+      </div>
+      <div class="card-actions" style="justify-content: center;">
+        <a class="btn btn-cashapp" href="https://cash.app/$tylerneedsdollars" target="_blank" rel="noopener noreferrer">Open Cash App</a>
+        <button type="button" class="btn" data-copy-text="$tylerneedsdollars" data-copy-label="Copied $tylerneedsdollars">Copy CashTag</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var slider = document.getElementById("drive-preview-slider");
+      var overlay = document.getElementById("addatube-sat-overlay");
+      var readout = document.getElementById("drive-preview-readout");
+      var badge = document.getElementById("glow-state-badge");
+      if (!slider || !overlay) return;
+      slider.addEventListener("input", function () {
+        var v = Number(slider.value) || 0;
+        overlay.style.opacity = (v / 100).toFixed(2);
+        if (readout) readout.textContent = v + "%";
+        if (badge) {
+          badge.textContent = v === 0 ? "Idle (On)" : (v < 50 ? "Warming" : "Saturating");
+        }
+      });
+    });
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
