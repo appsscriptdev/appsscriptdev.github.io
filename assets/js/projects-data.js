@@ -82,7 +82,7 @@ window.TYLER_PROJECTS = [
   {
     name: "AddATube",
     slug: "addatube",
-    version: "1.0.0",
+    version: "1.1.0",
     platform: "macOS 13+ (Apple Silicon ARM64)",
     license: "MIT",
     price: "$0",
@@ -92,7 +92,7 @@ window.TYLER_PROJECTS = [
     pageUrl: "/addatube/",
     githubUrl: "https://github.com/appsscriptdev/AddATube",
     downloadUrl:
-      "https://github.com/appsscriptdev/AddATube/releases/download/v1.0.0/AddATube-Installer.dmg",
+      "https://github.com/appsscriptdev/AddATube/releases/download/v1.1.0/AddATube-Installer.dmg",
     cashtag: "$tylerneedsdollars",
     cashAppUrl: "https://cash.app/$tylerneedsdollars"
   }
